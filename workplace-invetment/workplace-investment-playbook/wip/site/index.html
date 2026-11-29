@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workplace Investment Playbook</title>
+<style>
+:root{--bg:#f7f8f5;--ink:#16222a;--mut:#5b6a72;--line:#d5dcd8;--card:#fff;--acc:#0b6e69;--acc2:#b8741a;--code:#eef2ef}
+@media (prefers-color-scheme:dark){:root{--bg:#10181c;--ink:#e6ece9;--mut:#9fb0b6;--line:#2a3a40;--card:#16232a;--acc:#4fc3b9;--acc2:#e0a24f;--code:#1b2b32}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Georgia,"Iowan Old Style",serif;display:grid;grid-template-columns:260px 1fr}
+nav{position:sticky;top:0;height:100vh;overflow:auto;padding:24px 18px;border-right:1px solid var(--line);font:14px/1.4 system-ui,sans-serif}
+nav h1{font:700 18px/1.2 Georgia,serif;margin:0 0 12px}
+nav input{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);margin-bottom:12px}
+nav a{display:block;padding:5px 8px;border-radius:6px;color:var(--ink);text-decoration:none}
+nav a:hover,nav a:focus-visible{background:var(--code);outline:2px solid var(--acc)}
+main{max-width:860px;padding:32px 36px 96px}
+h2{font-size:30px;margin:56px 0 8px;border-top:3px solid var(--acc);padding-top:14px}
+h3{font-size:20px;margin:28px 0 6px;color:var(--acc)}
+.lvl{display:inline-block;font:600 12px system-ui;padding:2px 8px;border-radius:99px;background:var(--acc);color:var(--bg)}
+.box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc2);padding:12px 16px;margin:14px 0;border-radius:4px}
+.box b:first-child{color:var(--acc2)}
+table{border-collapse:collapse;width:100%;font:15px/1.4 system-ui,sans-serif;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--code)}
+pre.mermaid{background:var(--card);border:1px solid var(--line);padding:12px;overflow-x:auto;font:13px monospace}
+code{background:var(--code);padding:1px 5px;border-radius:3px;font-size:.9em}
+.calc{background:var(--card);border:1px solid var(--line);padding:16px;border-radius:6px;font:15px system-ui}
+.calc label{display:inline-block;margin:4px 12px 4px 0}.calc input,.calc select{padding:5px;width:110px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px}
+button{padding:8px 14px;border:0;border-radius:6px;background:var(--acc);color:var(--bg);font:600 14px system-ui;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc2)}
+.q{margin:14px 0}.q button{background:var(--code);color:var(--ink);margin:3px 6px 3px 0;border:1px solid var(--line)}
+.ok{color:#1b8a4b}.no{color:#c0392b}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:8px 0}summary{cursor:pointer;font-weight:600}
+@media(max-width:820px){body{grid-template-columns:1fr}nav{position:static;height:auto;border:0}main{padding:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<nav aria-label="Chapters"><h1>Workplace Investment Playbook</h1>
+<input id="f" placeholder="Filter chapters" aria-label="Filter chapters">
+<div id="links"></div></nav>
+<main>
+<p><span class="lvl">Start here</span></p>
+<h1 style="font-size:40px;line-height:1.15;margin:8px 0">From first paycheck deferral to running a recordkeeping platform</h1>
+<p>Plain-English study guide in 12 chapters. Each chapter has an analogy, a diagram or example, and where useful a live calculator. Numbers (limits, thresholds) are teaching values: always check current IRS and DOL guidance.</p>
+
+<section id="roadmap"><h2>1. Learning roadmap</h2>
+<table><tr><th>Level</th><th>Goal</th><th>Chapters</th><th>Notebooks</th></tr>
+<tr><td>1 Beginner</td><td>Know the vocabulary and who does what</td><td>2-3</td><td>01</td></tr>
+<tr><td>2 Practitioner</td><td>Understand plan design, match, vesting, valuation</td><td>4-6</td><td>01, 02</td></tr>
+<tr><td>3 Compliance</td><td>ERISA, testing, filings, 409A</td><td>7-8</td><td>04</td></tr>
+<tr><td>4 Business and architecture</td><td>Fees, models, platform patterns, standards</td><td>9-10</td><td>02, 03</td></tr>
+<tr><td>5 Expert</td><td>Goal-based record keeping, GenAI and agentic AI, case studies</td><td>11-12</td><td>03, 05</td></tr></table></section>
+
+<section id="basics"><h2>2. The big picture</h2>
+<p>A workplace plan is a retirement or savings program an employer sponsors. Employees save from pay, the employer may add money, and the money is invested in funds chosen from a menu.</p>
+<div class="box"><b>Analogy.</b> A company cafeteria. The employer (sponsor) runs it, a caterer (recordkeeper) takes orders and tracks each person's tray, the pantry (custodian) holds the food, and chefs (asset managers) make the dishes (funds).</div>
+<pre class="mermaid">
+flowchart LR
+ EE[Employee] -->|payroll deferral| PR[Payroll provider]
+ ER[Sponsor / Employer] --> PR
+ PR -->|contribution file + wire| RK[Recordkeeper]
+ RK -->|trade instructions| CU[Trustee / Custodian]
+ CU --> AM[Asset managers / Funds]
+ RK -->|statements, web, app| EE
+ TPA[TPA / Advisor] --> RK
+ REG[DOL / IRS / SEC] -.oversight.-> ER
+</pre></section>
+
+<section id="players"><h2>3. Who does what</h2>
+<table><tr><th>Role</th><th>Job</th><th>Key duty</th></tr>
+<tr><td>Plan sponsor</td><td>Creates the plan, picks providers</td><td>Named fiduciary, monitors fees</td></tr>
+<tr><td>Recordkeeper</td><td>Tracks balances, transactions, participant service</td><td>Accurate daily records</td></tr>
+<tr><td>Trustee / custodian</td><td>Holds assets</td><td>Safekeeping, settlement</td></tr>
+<tr><td>TPA</td><td>Plan documents, testing, filings</td><td>Compliance support</td></tr>
+<tr><td>Advisor (3(21) / 3(38))</td><td>Recommends (21) or decides (38) on investments</td><td>Fiduciary advice</td></tr>
+<tr><td>Asset manager</td><td>Runs funds</td><td>Performance, expense ratio</td></tr>
+<tr><td>Payroll provider</td><td>Sends deferrals</td><td>Timely deposit</td></tr></table></section>
+
+<section id="plans"><h2>4. Plan types: qualified and non-qualified</h2>
+<table><tr><th></th><th>Qualified (401(k), 403(b), pension)</th><th>Non-qualified (NQDC, SERP)</th></tr>
+<tr><td>Law</td><td>ERISA + IRC 401(a)</td><td>IRC 409A; mostly exempt from ERISA funding rules (top-hat)</td></tr>
+<tr><td>Who</td><td>Broad employee base</td><td>Select executives</td></tr>
+<tr><td>Tax</td><td>Employer deduction when funded; tax-deferred growth</td><td>Employer deduction when paid; employee taxed when paid</td></tr>
+<tr><td>Assets</td><td>Protected in trust from employer creditors</td><td>Employer asset (often a rabbi trust); at risk in bankruptcy</td></tr>
+<tr><td>Limits</td><td>402(g), 415(c), 401(a)(17)</td><td>No contribution cap; strict election and distribution timing</td></tr>
+<tr><td>Testing</td><td>ADP/ACP, top-heavy, coverage</td><td>None of those; 409A timing rules</td></tr></table>
+<div class="box"><b>Analogy.</b> Qualified plan = money in a locked safe at the bank in your name. Non-qualified = an IOU from your employer, maybe backed by a separate box the employer's creditors can still reach.</div>
+<h3>Calculator: employer match</h3>
+<div class="calc"><label>Salary <input id="sal" type="number" value="100000"></label>
+<label>Defer % <input id="def" type="number" value="5"></label>
+<label>Match <select id="mt"><option value="sh">100% of 3% + 50% of next 2%</option><option value="h">50% of first 6%</option></select></label>
+<button onclick="calcMatch()">Calculate</button><p id="mo"></p></div></section>
+
+<section id="rk"><h2>5. Recordkeeping: how it really works</h2>
+<p>Daily valuation: every business day the recordkeeper receives fund prices (NAV), converts money to <b>units</b>, and updates each person's balance.</p>
+<pre class="mermaid">
+sequenceDiagram
+ participant P as Payroll
+ participant RK as Recordkeeper
+ participant CU as Custodian
+ participant FM as Fund manager
+ P->>RK: Contribution file + funding wire
+ RK->>RK: Validate, split by source and fund
+ RK->>CU: Net trade (omnibus) by 4pm ET cut-off
+ CU->>FM: Buy / sell at end-of-day NAV
+ FM-->>RK: NAV published
+ RK->>RK: Units = money / NAV, post to participants
+ RK->>CU: Reconcile units and cash
+</pre>
+<div class="box"><b>Analogy.</b> A pizza shared by thousands. Units are slices, NAV is price per slice. The custodian owns the whole pizza; the recordkeeper knows whose slice is whose. Reconciliation checks the slice count matches (notebook 02).</div>
+<h3>Core processes</h3><p>Enrollment, payroll file processing, loans, distributions, rollovers, QDROs, forfeitures, corrections, statements, disclosures (404a-5), participant service, daily reconciliation.</p></section>
+
+<section id="goal"><h2>6. Goal-based record keeping</h2>
+<p>Classic recordkeeping tracks <b>holdings</b> (what funds you own). Goal-based tracks <b>purpose</b>: retirement income, emergency savings, short-term needs. Accounts and sleeves are tagged to goals, and the system answers "will I get there?" rather than only "what do I have?".</p>
+<pre class="mermaid">
+flowchart TB
+ H[Holdings ledger: units by fund] --> M[Goal mapping layer]
+ W[Outside assets, Social Security estimate] --> M
+ M --> G1[Goal: retire at 65]
+ M --> G2[Goal: emergency savings]
+ G1 --> S[Simulation engine] --> O[Probability of success + next best action]
+</pre>
+<h3>Calculator: chance of reaching a goal</h3>
+<div class="calc"><label>Balance <input id="gb" type="number" value="40000"></label><label>Per year <input id="gc" type="number" value="10000"></label>
+<label>Years <input id="gy" type="number" value="25"></label><label>Goal <input id="gg" type="number" value="750000"></label>
+<button onclick="calcGoal()">Simulate</button><p id="go"></p></div></section>
+
+<section id="biz"><h2>7. Business models</h2>
+<table><tr><th>Model</th><th>How money flows</th><th>Watch for</th></tr>
+<tr><td>Bundled</td><td>One provider does recordkeeping, trust, funds; paid via asset-based fees and fund revenue</td><td>Conflicts, hidden fees</td></tr>
+<tr><td>Unbundled</td><td>Sponsor picks each provider; flat or per-head fees</td><td>Coordination effort</td></tr>
+<tr><td>Open architecture</td><td>Any fund manager allowed</td><td>Platform fees per fund</td></tr>
+<tr><td>Revenue sharing</td><td>Funds pay part of expense ratio to recordkeeper</td><td>Fairness between participants</td></tr>
+<tr><td>Hybrid and PEP/MEP</td><td>Many employers share one plan</td><td>Governance, pooled fiduciary</td></tr></table>
+<p>Revenue streams: recordkeeping fee, asset-based fee, advice and managed account fees, rollover and IRA capture, stable value and proprietary funds, float and cash sweep income.</p></section>
+
+<section id="comp"><h2>8. Regulation and compliance map</h2>
+<table><tr><th>Area</th><th>What it requires</th><th>Owner</th></tr>
+<tr><td>ERISA</td><td>Fiduciary duty, prudence, exclusive benefit, reporting</td><td>DOL</td></tr>
+<tr><td>IRC 401(a), 402(g), 415</td><td>Qualification and limits</td><td>IRS</td></tr>
+<tr><td>404(c) / QDIA</td><td>Participant-directed safe harbor, default funds</td><td>DOL</td></tr>
+<tr><td>408(b)(2), 404a-5</td><td>Fee disclosure to sponsors and participants</td><td>DOL</td></tr>
+<tr><td>Form 5500</td><td>Annual filing, audit for large plans</td><td>DOL, IRS</td></tr>
+<tr><td>ADP/ACP, top-heavy, coverage</td><td>Nondiscrimination testing</td><td>IRS</td></tr>
+<tr><td>409A</td><td>NQDC election and payout timing</td><td>IRS</td></tr>
+<tr><td>SECURE and SECURE 2.0</td><td>Auto-enrollment, catch-ups, part-time eligibility, saver's match</td><td>Congress, IRS, DOL</td></tr>
+<tr><td>Securities, AML, privacy, cyber</td><td>SEC/FINRA, KYC, GLBA, SOC 1 / SOC 2, state privacy laws</td><td>Various</td></tr></table>
+<p>Try notebook 04 for the ADP test. Rule of thumb: if non-highly-paid employees defer little, highly paid employees are capped. Safe harbor designs avoid the test by guaranteeing employer money.</p></section>
+
+<section id="std"><h2>9. Standards and integration</h2>
+<p>Data and messaging: NSCC / DTCC Defined Contribution Interchange (DCI) and Fund/SERV for trading, ACH / NACHA and wires for money, ISO 20022 and file formats from payroll vendors, SPARK Institute standards for data and file layouts, SOC reports for controls. Use these names as search starting points and read current specifications before building.</p></section>
+
+<section id="arch"><h2>10. Architecture and design patterns</h2>
+<pre class="mermaid">
+flowchart LR
+ subgraph Ingest
+ F[Payroll files / APIs] --> V[Validation + rules]
+ end
+ V --> L[(Event-sourced ledger)]
+ L --> VAL[Valuation + unitization]
+ L --> CMP[Compliance + testing]
+ VAL --> API[Participant + sponsor APIs]
+ L --> DW[(Warehouse)] --> AI[GenAI / analytics]
+</pre>
+<table><tr><th>Pattern</th><th>Use</th></tr>
+<tr><td>Event sourcing</td><td>Immutable transaction history, easy audit and replay</td></tr>
+<tr><td>Double-entry ledger</td><td>Money and units always balance</td></tr>
+<tr><td>Idempotent batch + reconciliation</td><td>Safe reruns of daily files; detect breaks</td></tr>
+<tr><td>Rules engine</td><td>Plan-specific eligibility, match, vesting configured not coded</td></tr>
+<tr><td>Strangler fig</td><td>Migrate legacy mainframe features gradually</td></tr>
+<tr><td>Outbox + queues</td><td>Reliable messaging between services</td></tr>
+<tr><td>Least privilege + audit trail</td><td>PII and money movement controls</td></tr></table>
+<p>Runnable example in this repo: <code>services/api</code> (FastAPI) built on <code>core/wip.py</code>. Start it with <code>docker compose up</code>.</p></section>
+
+<section id="ai"><h2>11. Generative and agentic AI</h2>
+<p>Good uses: participant Q&A over plan documents (RAG), call summarization, document and QDRO extraction, code modernization, anomaly detection in contribution files, personalized nudges. Agents add tool use.</p>
+<pre class="mermaid">
+sequenceDiagram
+ participant U as Participant
+ participant A as Agent
+ participant PG as Policy guardrail
+ participant T as Read-only tools
+ participant H as Human
+ U->>A: Request
+ A->>PG: Classify intent and risk
+ alt money movement or advice
+ PG->>H: Escalate with context
+ else informational
+ PG->>T: Call tool (match, vesting, balance)
+ T-->>A: Result
+ A-->>U: Answer + audit log
+ end
+</pre>
+<div class="box"><b>Rule.</b> Models propose, deterministic systems decide, humans approve irreversible actions. Log every prompt, tool call and output. Notebook 05 shows the guardrail pattern.</div>
+<p>Risks: hallucinated rules, PII leakage, unsuitable advice (fiduciary and Reg BI exposure), prompt injection, bias, vendor lock-in.</p></section>
+
+<section id="cases"><h2>12. Case studies</h2>
+<details><summary>Case 1: Late deposits</summary><p>A payroll vendor sends deferrals 15 days late for six months. Result: missed earnings, DOL late-deposit rules, corrective contributions and a Form 5500 line. Lesson: monitor deposit timing and automate alerts.</p></details>
+<details><summary>Case 2: Failed ADP test</summary><p>A tech firm's executives defer heavily while younger staff defer 1%. The test fails. Options: refund excess to HCEs, employer QNEC to NHCEs, or move to safe harbor next year. Lesson: auto-enrollment with escalation raises NHCE rates.</p></details>
+<details><summary>Case 3: Fund replacement mapping</summary><p>A plan swaps a fund. Mapping error sends 200 participants to the wrong fund for two days. Fix: make-whole trades, root-cause, add pre-trade validation and dual approval. Lesson: reconcile before and after changes.</p></details>
+<details><summary>Case 4: Goal-based launch</summary><p>A recordkeeper adds goal views. Engagement rises when participants see "68% chance" and one suggested action. Lesson: pair a number with a next step and explain assumptions.</p></details>
+<details><summary>Case 5: NQDC bankruptcy</summary><p>Executives lose deferred compensation when the sponsor fails because the rabbi trust is reachable by creditors. Lesson: non-qualified is a credit risk.</p></details></section>
+
+<section id="quiz"><h2>Self-check quiz</h2><div id="quizbox"></div><p id="score"></p></section>
+
+<section id="gloss"><h2>Glossary</h2>
+<table><tr><th>Term</th><th>Plain meaning</th></tr>
+<tr><td>ADP / ACP</td><td>Average deferral / contribution percentage tests</td></tr>
+<tr><td>HCE / NHCE</td><td>Highly / non-highly compensated employee</td></tr>
+<tr><td>NAV</td><td>Net asset value: price per fund unit</td></tr>
+<tr><td>QDIA</td><td>Qualified default investment alternative</td></tr>
+<tr><td>QDRO</td><td>Court order dividing a plan benefit in divorce</td></tr>
+<tr><td>QNEC / QMAC</td><td>Corrective employer contributions</td></tr>
+<tr><td>TPA</td><td>Third-party administrator</td></tr>
+<tr><td>PEP / MEP</td><td>Pooled / multiple employer plan</td></tr>
+<tr><td>Rabbi trust</td><td>Employer-owned trust funding NQDC, reachable by creditors</td></tr>
+<tr><td>Omnibus</td><td>One pooled custodian account for many participants</td></tr></table></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script>
+const $=id=>document.getElementById(id), fmt=n=>'$'+Math.round(n).toLocaleString();
+try{mermaid.initialize({startOnLoad:true,theme:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'default'})}catch(e){}
+const secs=[...document.querySelectorAll('main section')];
+$('links').innerHTML=secs.map(s=>`<a href="#${s.id}">${s.querySelector('h2').textContent}</a>`).join('');
+$('f').oninput=e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#links a').forEach(a=>a.style.display=a.textContent.toLowerCase().includes(q)?'':'none')};
+function calcMatch(){const s=Math.min(+$('sal').value,360000),d=+$('def').value/100;
+ const t=$('mt').value=='sh'?[[1,.03],[.5,.02]]:[[.5,.06]];let r=d,m=0;
+ for(const[x,b]of t){const u=Math.min(r,b);m+=u*x*s;r-=u;if(r<=0)break}
+ $('mo').textContent=`Employer match: ${fmt(m)}. You defer ${fmt(+$('sal').value*d)}; total ${fmt(+$('sal').value*d+m)}.`}
+function gauss(){return Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random())}
+function calcGoal(){const B=+$('gb').value,C=+$('gc').value,Y=+$('gy').value,G=+$('gg').value,N=2000;let hit=0,f=[];
+ for(let i=0;i<N;i++){let b=B;for(let y=0;y<Y;y++){const w=Math.max(.3,Math.min(.9,.3+.6*(Y-y)/40));
+ b=(b+C)*(1+w*(.07+.17*gauss())+(1-w)*(.03+.06*gauss()))}f.push(b);if(b>=G)hit++}
+ f.sort((a,b)=>a-b);$('go').textContent=`Chance of reaching ${fmt(G)}: ${Math.round(hit/N*100)}%. Likely range ${fmt(f[N*.1|0])} to ${fmt(f[N*.9|0])}, median ${fmt(f[N/2|0])}. Random results vary slightly per run.`}
+const Q=[["Who holds the plan's assets?",["Recordkeeper","Trustee / custodian","Payroll provider"],1],
+["Which plan type puts executive deferrals at risk if the employer fails?",["401(k)","Non-qualified (NQDC)","403(b)"],1],
+["What does NAV convert money into?",["Units","Loans","Forfeitures"],0],
+["Safe harbor designs help a plan avoid what?",["Form 5500","ADP/ACP testing","Daily valuation"],1],
+["Who should approve a participant withdrawal triggered by an AI agent?",["The agent alone","A human or deterministic control","No one"],1],
+["Goal-based record keeping mainly adds…",["Purpose and probability of success","Lower fees","Faster payroll"],0]];
+let sc=0,ans=0;$('quizbox').innerHTML=Q.map((q,i)=>`<div class="q"><b>${q[0]}</b><br>${q[1].map((o,j)=>`<button onclick="pick(${i},${j},this)">${o}</button>`).join('')}<span id="r${i}"></span></div>`).join('');
+function pick(i,j,b){const r=$('r'+i);if(r.dataset.d)return;r.dataset.d=1;ans++;const ok=Q[i][2]==j;if(ok)sc++;
+ r.innerHTML=ok?' <span class="ok">Correct</span>':` <span class="no">Not quite: ${Q[i][1][Q[i][2]]}</span>`;$('score').textContent=`Score: ${sc} / ${ans} answered`}
+</script></body></html>

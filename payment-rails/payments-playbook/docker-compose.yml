@@ -1,0 +1,13 @@
+services:
+  site:
+    image: nginx:alpine
+    ports: ["8080:80"]
+    volumes: ["./site:/usr/share/nginx/html:ro"]
+  ledger:
+    build: ./services/ledger
+    ports: ["8000:8000"]
+  notebooks:
+    image: quay.io/jupyter/minimal-notebook
+    ports: ["8888:8888"]
+    volumes: ["./notebooks:/home/jovyan/work"]
+    command: start-notebook.py --IdentityProvider.token=''

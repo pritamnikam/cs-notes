@@ -1,0 +1,24 @@
+services:
+  site:
+    image: nginx:1.27-alpine
+    ports: ["8080:80"]
+    volumes: ["./site:/usr/share/nginx/html:ro"]
+  jupyter:
+    build: ./docker/jupyter
+    ports: ["8888:8888"]
+    volumes: ["./notebooks:/work"]
+    environment:
+      KAFKA_BOOTSTRAP: redpanda:9092
+      PG_DSN: postgresql://lab:lab@postgres:5432/lab
+    depends_on: [redpanda, postgres]
+  redpanda:
+    image: docker.redpanda.com/redpandadata/redpanda:v24.2.7
+    command: [redpanda, start, --mode, dev-container, --smp, "1", --memory, 1G, --kafka-addr, "PLAINTEXT://0.0.0.0:9092", --advertise-kafka-addr, "PLAINTEXT://redpanda:9092"]
+    ports: ["9092:9092"]
+  postgres:
+    image: postgres:16-alpine
+    environment: {POSTGRES_USER: lab, POSTGRES_PASSWORD: lab, POSTGRES_DB: lab}
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+volumes:
+  pgdata:

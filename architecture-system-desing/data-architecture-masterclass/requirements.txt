@@ -1,0 +1,4 @@
+nbformat
+nbconvert
+nbclient
+ipykernel

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payment Rails Playbook</title>
+<style>
+:root{--bg:#eef2f0;--ink:#12332e;--mut:#4d6560;--ac:#1f7a6b;--hi:#e0a100;--card:#fff;--ln:#c9d6d1;--serif:"Iowan Old Style",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1a18;--ink:#e3efec;--mut:#9bb3ad;--ac:#4cc3ae;--hi:#f0b429;--card:#162825;--ln:#2a423e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);display:flex;min-height:100vh}
+nav{width:260px;flex:none;padding:24px 16px;border-right:1px solid var(--ln);position:sticky;top:0;height:100vh;overflow:auto}
+nav h1{font:700 22px/1.2 var(--serif);margin:0 0 4px}nav p{margin:0 0 16px;color:var(--mut);font-size:14px}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:8px 10px;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+nav button:hover{background:var(--card)}nav button[aria-current=true]{border-left-color:var(--hi);background:var(--card);font-weight:600}
+main{flex:1;max-width:820px;padding:32px 28px 80px}
+h2{font:700 34px/1.2 var(--serif);margin:0 0 6px}h3{font:700 20px var(--serif);margin:28px 0 6px}.lead{color:var(--mut);font-size:18px;margin:0 0 20px}
+.box{background:var(--card);border:1px solid var(--ln);border-radius:6px;padding:14px 16px;margin:14px 0}
+.an{border-left:4px solid var(--hi)}.an b,.cs b{color:var(--ac)}.cs{border-left:4px solid var(--ac)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{border-bottom:1px solid var(--ln);padding:7px 8px;text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600}
+.tw{overflow-x:auto}code,pre{font-family:ui-monospace,Menlo,monospace;font-size:13.5px}
+.actors{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.actors span{flex:1;min-width:92px;text-align:center;padding:10px 6px;border:2px solid var(--ln);border-radius:6px;background:var(--card);font-size:14px;transition:.2s}
+.actors span.on{border-color:var(--hi);background:var(--hi);color:#1b1500;font-weight:600}
+button.b{background:var(--ac);color:#fff;border:0;border-radius:6px;padding:9px 16px;font:inherit;cursor:pointer}button.b.s{background:var(--card);color:var(--ink);border:1px solid var(--ln)}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+label{display:inline-block;margin:4px 12px 4px 0;font-size:14px}input{width:90px;font:inherit;padding:4px 6px;border:1px solid var(--ln);border-radius:4px;background:var(--card);color:var(--ink)}
+.q button{display:block;margin:6px 0;text-align:left;width:100%}.ok{color:var(--ac);font-weight:600}
+@media(max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border:0}nav button{display:inline-block;width:auto;border:1px solid var(--ln)}}
+</style></head><body>
+<nav aria-label="Modules"><h1>Payment Rails Playbook</h1><p>Beginner to expert. Pick a module.</p><div id="nav"></div></nav>
+<main id="m" tabindex="-1"></main>
+<script>
+const M=[
+{id:"roadmap",t:"Start: roadmap",h:`<h2>Your roadmap</h2><p class=lead>A payment moves money <i>and</i> information. A "rail" is the track both travel on.</p>
+<div class=tw><table><tr><th>Level</th><th>Modules</th><th>You can then…</th></tr>
+<tr><td>Beginner</td><td>Foundations, Card rails</td><td>Explain what happens when you tap a card</td></tr>
+<tr><td>Intermediate</td><td>Bank rails, Business models, Standards</td><td>Compare ACH, wires, UPI, Pix, FedNow; read a fee statement</td></tr>
+<tr><td>Advanced</td><td>Compliance, Stablecoins, AI payments</td><td>Assess regulatory and architectural trade-offs</td></tr>
+<tr><td>Expert</td><td>Patterns, Case studies, repo labs</td><td>Design a safe payment service and run it locally</td></tr></table></div>
+<div class="box an"><b>How to study:</b> read one module, do its interactive, then run the matching notebook in <code>notebooks/</code>. Regulations change; check the current text before relying on any detail here.</div>`},
+{id:"foundations",t:"1. Foundations",h:`<h2>Foundations</h2><p class=lead>Four questions every payment answers: who pays, who gets paid, how is it approved, and how does money actually move?</p>
+<h3>Core terms</h3><div class=tw><table><tr><th>Term</th><th>Plain meaning</th></tr>
+<tr><td>Rail</td><td>The network and rules that carry a payment (cards, ACH, wires, RTP, UPI, blockchain).</td></tr>
+<tr><td>Authorization</td><td>"Is this payment allowed?" A promise, not money.</td></tr>
+<tr><td>Clearing</td><td>Exchanging the final transaction details between banks.</td></tr>
+<tr><td>Settlement</td><td>The real transfer of funds between institutions.</td></tr>
+<tr><td>Issuer / Acquirer</td><td>Customer's bank / merchant's bank.</td></tr>
+<tr><td>PSP / Gateway</td><td>Software provider that connects merchants to rails (Stripe, Adyen, Razorpay).</td></tr>
+<tr><td>Finality</td><td>The point after which a payment cannot be reversed.</td></tr></table></div>
+<div class="box an"><b>Analogy:</b> Sending a parcel. Authorization is the courier confirming the address exists. Clearing is the manifest. Settlement is the parcel arriving and the courier being paid.</div>
+<h3>Push vs pull</h3><p><b>Push</b>: the payer sends (wire, UPI, RTP). <b>Pull</b>: the payee collects (card, direct debit). Pull has more fraud and chargeback risk; push has more finality.</p>`},
+{id:"cards",t:"2. Card rails",h:`<h2>Card rails</h2><p class=lead>The four-party model, step by step. Press Next.</p>
+<div class=actors id="ac"></div><div class=box id="st" aria-live="polite"></div>
+<button class=b onclick="stp(1)">Next</button> <button class="b s" onclick="stp(-9)">Reset</button>
+<div class="box an"><b>Analogy:</b> A restaurant tab. Authorization is the waiter checking your card is valid. Clearing is the kitchen totalling the bill. Settlement is the bank actually paying the restaurant days later.</div>
+<h3>Key facts</h3><p>Authorization takes about 1–3 seconds. Merchants are usually paid T+1 to T+2. Chargebacks let cardholders dispute for months. Network rules differ by region; some regions cap interchange by law.</p>`},
+{id:"bank",t:"3. Bank & instant rails",h:`<h2>Bank and instant rails</h2><p class=lead>Cheaper than cards, but each region built its own.</p>
+<div class=tw><table><tr><th>Rail</th><th>Region</th><th>Speed</th><th>Notes</th></tr>
+<tr><td>ACH</td><td>US</td><td>Same day to 2 days</td><td>Batch, cheap, returns possible for days</td></tr>
+<tr><td>Wire (Fedwire, SWIFT)</td><td>US / global</td><td>Hours to days</td><td>High value, irrevocable, costly</td></tr>
+<tr><td>RTP, FedNow</td><td>US</td><td>Seconds, 24/7</td><td>Push only, final</td></tr>
+<tr><td>SEPA, SEPA Instant</td><td>EU</td><td>Day / ~10 sec</td><td>ISO 20022 messages</td></tr>
+<tr><td>UPI</td><td>India</td><td>Seconds</td><td>Virtual addresses, interoperable apps, near-zero merchant cost</td></tr>
+<tr><td>Pix</td><td>Brazil</td><td>Seconds</td><td>Central bank run, QR driven</td></tr>
+<tr><td>Faster Payments</td><td>UK</td><td>Seconds</td><td>Account-to-account since 2008</td></tr></table></div>
+<div class="box cs"><b>Case study: UPI.</b> A public rail with open participation let many apps compete on top of one shared network. Volume reached billions of transactions a month. Lesson: a neutral shared rail plus competitive front ends scales fast.</div>`},
+{id:"models",t:"4. Business models",h:`<h2>Business models</h2><p class=lead>Who earns what on a $100 card payment? Try it.</p>
+<div class=box><label>Amount <input id="a" type=number value=100></label><label>Interchange % <input id="i" type=number step=.01 value=1.8></label><label>Scheme % <input id="n" type=number step=.01 value=0.13></label><label>Acquirer markup % <input id="k" type=number step=.01 value=0.3></label><label>Fixed fee <input id="f" type=number step=.01 value=0.1></label><div id="out" style="margin-top:10px"></div></div>
+<h3>Revenue streams</h3><p>Interchange (issuer), scheme fees (network), markup and per-transaction fees (acquirer/PSP), FX spread, float on balances, SaaS and subscriptions, lending and card programs, and data services.</p>
+<div class="box an"><b>Analogy:</b> A toll road. The road owner (issuer), the bridge operator (network) and the booth operator (acquirer) each take a slice of every crossing.</div>`},
+{id:"standards",t:"5. Standards",h:`<h2>Standards</h2><div class=tw><table><tr><th>Standard</th><th>What it does</th></tr>
+<tr><td>ISO 8583</td><td>Message format for card authorization.</td></tr>
+<tr><td>ISO 20022</td><td>Rich XML message standard for modern bank rails, wires and SEPA.</td></tr>
+<tr><td>EMV</td><td>Chip and contactless card security; creates one-time cryptograms.</td></tr>
+<tr><td>PCI DSS</td><td>Security rules for anyone handling card data.</td></tr>
+<tr><td>3-D Secure 2</td><td>Online cardholder authentication; shifts fraud liability.</td></tr>
+<tr><td>Network tokenization</td><td>Replaces the card number with a token tied to a device or merchant.</td></tr>
+<tr><td>OAuth / FAPI, Open Banking APIs</td><td>Secure bank data and payment initiation APIs.</td></tr></table></div>
+<div class="box an"><b>Analogy:</b> ISO 8583 is a short telegram; ISO 20022 is a structured form with room for names, purposes and references.</div>`},
+{id:"compliance",t:"6. Compliance",h:`<h2>Compliance and regulation</h2><p class=lead>Rules depend on what you do: hold money, move money, or only provide software.</p>
+<div class=tw><table><tr><th>Area</th><th>Examples</th></tr>
+<tr><td>Licensing</td><td>US money transmitter licences by state; EU PSD2 payment institution and e-money licences; India RBI authorisation</td></tr>
+<tr><td>KYC / AML / sanctions</td><td>Identity checks, transaction monitoring, suspicious activity reports, OFAC screening, FATF travel rule</td></tr>
+<tr><td>Strong authentication</td><td>PSD2 SCA in Europe</td></tr>
+<tr><td>Data and security</td><td>PCI DSS, GDPR, India DPDP Act, local data-residency rules</td></tr>
+<tr><td>Consumer protection</td><td>Dispute rights, Regulation E (US), interchange caps</td></tr>
+<tr><td>Crypto and stablecoins</td><td>EU MiCA; US GENIUS Act (2025) for payment stablecoins; check current rules per country</td></tr></table></div>
+<div class="box an"><b>Rule of thumb:</b> if you touch customer funds, you probably need a licence or a licensed partner (a sponsor bank or BaaS).</div>`},
+{id:"stable",t:"7. Stablecoins & tokenization",h:`<h2>Stablecoins and tokenization</h2><p class=lead>Two different words that get mixed up.</p>
+<p><b>Stablecoin</b>: a blockchain token redeemable for a currency, usually backed by reserves. Strengths: 24/7, cross-border, programmable. Risks: reserve quality, depegs, on/off-ramp cost, regulation.</p>
+<p><b>Tokenization</b> means two things: (1) <i>payment tokens</i>, a substitute for a card number; (2) <i>asset tokens</i>, a digital claim on a real asset such as deposits or funds.</p>
+<div class="box an"><b>Analogy:</b> A stablecoin is a casino chip redeemable at the cashier. A payment token is a hotel key card that opens one room, not your master key.</div>
+<div class="box cs"><b>Case study: cross-border payroll.</b> A correspondent-bank wire can take days with several fees. A stablecoin transfer settles in minutes, but the receiver still needs a compliant off-ramp to local currency.</div>`},
+{id:"ai",t:"8. AI & agentic payments",h:`<h2>AI and agentic payments</h2><p class=lead>When software buys on your behalf, the question becomes: who authorized what?</p>
+<p>Needs: verifiable agent identity, scoped mandates (limit, merchant, time), tokenized credentials, an audit trail, and human approval above thresholds. Emerging protocols (for example AP2 and agentic commerce efforts from card networks and PSPs) address this; verify their current status.</p>
+<p>Gen AI also helps with fraud scoring, dispute drafting, reconciliation matching and support.</p>
+<div class="box an"><b>Analogy:</b> A company card for an assistant: a spending limit, an approved vendor list, and a receipt for every purchase.</div>`},
+{id:"patterns",t:"9. Design patterns",h:`<h2>Architecture patterns</h2><div class=tw><table><tr><th>Pattern</th><th>Why</th></tr>
+<tr><td>Idempotency keys</td><td>Retries never double-charge.</td></tr>
+<tr><td>Double-entry ledger</td><td>Every debit has a matching credit; balances are always provable.</td></tr>
+<tr><td>State machine</td><td>created → authorized → captured → settled / refunded / failed.</td></tr>
+<tr><td>Outbox + events</td><td>Reliable webhooks and downstream updates.</td></tr>
+<tr><td>Saga</td><td>Multi-step flows with compensating actions instead of distributed locks.</td></tr>
+<tr><td>Reconciliation</td><td>Daily match of your ledger against PSP and bank files.</td></tr>
+<tr><td>Smart routing</td><td>Choose rail or PSP by cost, success rate and failover.</td></tr>
+<tr><td>Tokenization vault</td><td>Keep card data out of your own systems to limit PCI scope.</td></tr></table></div>
+<p>Run the working example: <code>docker compose up</code>, then POST to the ledger service twice with the same <code>Idempotency-Key</code>.</p>`},
+{id:"cases",t:"10. Case studies & quiz",h:`<h2>Case studies and quiz</h2>
+<div class="box cs"><b>Pix (Brazil).</b> Central-bank-run instant rail with QR codes; fast adoption by being free for individuals and mandatory for large banks.</div>
+<div class="box cs"><b>Double charge outage.</b> A timeout made clients retry; without idempotency keys, customers were charged twice. Fix: key per intent, store the first result, return it on retry.</div>
+<div class="box cs"><b>Card-not-present fraud.</b> Rising online fraud pushed 3DS2 and network tokens; liability shifts to the issuer when the cardholder is authenticated.</div>
+<h3>Quiz</h3><div class=q id="q"></div>`}
+];
+const AC=["Cardholder","Merchant","Acquirer","Network","Issuer"];
+const S=[["Cardholder taps card at the merchant terminal.",[0,1]],["Merchant sends an authorization request to the acquirer (ISO 8583).",[1,2]],["Acquirer routes it to the card network.",[2,3]],["Network forwards to the issuer.",[3,4]],["Issuer checks funds and fraud, then approves or declines.",[4]],["Response returns along the same path; the terminal prints Approved. No money has moved yet.",[4,3,2,1]],["Clearing: at day end the merchant batch goes acquirer → network → issuer.",[1,2,3,4]],["Settlement: the network nets positions; issuer pays acquirer, minus interchange.",[4,3,2]],["Acquirer pays the merchant, minus the merchant discount rate (T+1 to T+2).",[2,1]]];
+let si=-1;
+function stp(d){si=d<0?-1:Math.min(si+d,S.length-1);const a=document.getElementById("ac");if(!a)return;a.innerHTML=AC.map((x,i)=>`<span class="${si>=0&&S[si][1].includes(i)?"on":""}">${x}</span>`).join("");document.getElementById("st").textContent=si<0?"Press Next to start.":`Step ${si+1} of ${S.length}: ${S[si][0]}`}
+function calc(){const v=id=>+document.getElementById(id).value||0,a=v("a"),ic=a*v("i")/100,sc=a*v("n")/100,mk=a*v("k")/100,fx=v("f"),t=ic+sc+mk+fx,f=x=>"$"+x.toFixed(2);document.getElementById("out").innerHTML=`Issuer ${f(ic)} · Network ${f(sc)} · Acquirer ${f(mk+fx)}<br><b>Merchant receives ${f(a-t)}</b> (effective rate ${(t/a*100||0).toFixed(2)}%)`}
+const QZ=[["Which step actually moves money between banks?",["Authorization","Clearing","Settlement"],2],["What prevents double charges on retries?",["Idempotency keys","Bigger servers","More logging"],0],["A payment token replaces…",["The merchant ID","The card number","The bank account"],1]];
+function render(id){const m=M.find(x=>x.id===id)||M[0];document.getElementById("m").innerHTML=m.h;document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.id===m.id));stp(-9);
+if(m.id==="models"){document.querySelectorAll("#m input").forEach(i=>i.oninput=calc);calc()}
+if(m.id==="cases"){const q=document.getElementById("q");QZ.forEach(([t,o,c])=>{const d=document.createElement("div");d.innerHTML=`<p><b>${t}</b></p>`;o.forEach((x,i)=>{const b=document.createElement("button");b.className="b s";b.textContent=x;b.onclick=()=>{b.textContent=x+(i===c?" ✓ Correct":" ✗ Try again");if(i===c)b.className="b s ok"};d.appendChild(b)});q.appendChild(d)})}
+history.replaceState(null,"","#"+m.id);window.scrollTo(0,0)}
+document.getElementById("nav").innerHTML=M.map(m=>`<button data-id="${m.id}">${m.t}</button>`).join("");
+document.getElementById("nav").onclick=e=>{if(e.target.dataset.id)render(e.target.dataset.id)};
+render(location.hash.slice(1)||"roadmap");
+</script></body></html>

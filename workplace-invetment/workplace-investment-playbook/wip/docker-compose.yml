@@ -1,0 +1,16 @@
+services:
+  api:
+    build: { context: ., dockerfile: services/api/Dockerfile }
+    ports: ["8000:8000"]
+  site:
+    image: nginx:1.27-alpine
+    volumes: ["./site:/usr/share/nginx/html:ro"]
+    ports: ["8080:80"]
+  notebooks:
+    image: python:3.12-slim
+    working_dir: /work
+    volumes: [".:/work"]
+    ports: ["8888:8888"]
+    command: >
+      sh -c "pip install -q jupyterlab matplotlib &&
+      jupyter lab --ip=0.0.0.0 --no-browser --allow-root --ServerApp.token='' --notebook-dir=/work/notebooks"

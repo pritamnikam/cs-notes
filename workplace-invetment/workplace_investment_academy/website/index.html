@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workplace Investment Academy</title>
+<style>
+:root{--bg:#f4f7fb;--panel:#fff;--ink:#17243a;--muted:#607087;--line:#dce4ee;--blue:#2056a5;--teal:#087f72;--gold:#a86a10;--soft:#eaf1fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#102542,#174d76);color:white;padding:34px max(22px,calc((100% - 1180px)/2)) 30px}
+header .eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:.75rem;color:#b9d6ef;font-weight:700}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.08;margin:.45rem 0}
+header p{max-width:800px;color:#d7e5f2;margin-bottom:0}
+.wrap{max-width:1180px;margin:auto;padding:22px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+nav button,.btn{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:650}
+nav button.active,.btn.primary{background:var(--blue);color:white;border-color:var(--blue)}
+section.panel{display:none;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 4px 18px #17243a08}
+section.panel.active{display:block}
+h2{font-size:1.55rem;margin:.1rem 0 .6rem}h3{margin:1.2rem 0 .4rem}h4{margin:1rem 0 .25rem;color:#2056a5}
+.lead{color:var(--muted);max-width:900px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:13px;padding:16px;background:#fff}
+.metric{font-size:1.8rem;font-weight:800;color:var(--blue)}
+.tag{display:inline-block;border-radius:99px;background:var(--soft);padding:3px 9px;font-size:.78rem;color:#244d7e;font-weight:700}
+.module{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:#fff;overflow:hidden}
+summary{cursor:pointer;display:flex;gap:13px;align-items:flex-start;padding:15px;list-style:none}
+summary::-webkit-details-marker{display:none}.num{background:var(--soft);color:var(--blue);font-weight:800;border-radius:8px;padding:4px 8px}
+summary small{display:block;color:var(--muted);margin-top:5px;font-size:.9rem}.module-body{padding:0 17px 15px 58px;color:#40516a}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.node{background:#eef4fb;border:1px solid #cbd9ea;padding:12px 14px;border-radius:10px;text-align:center;min-width:130px;flex:1}
+.arrow{font-size:1.35rem;color:var(--teal);font-weight:800}
+label{display:block;font-weight:650;margin:12px 0 4px}input,select{width:100%;max-width:420px;padding:10px;border:1px solid #bac8d9;border-radius:9px;font:inherit}
+input[type=range]{padding:0}output{font-weight:800;color:var(--blue)}
+.result{background:#eff8f5;border:1px solid #b9e0d5;border-radius:12px;padding:15px;margin-top:12px}
+table{border-collapse:collapse;width:100%;margin:10px 0}td,th{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:#f5f8fc}
+.callout{border-left:4px solid var(--gold);background:#fff8e9;padding:12px 15px;border-radius:7px;margin:14px 0}
+a{color:#1559a5}footer{color:var(--muted);font-size:.85rem;padding:10px 22px 30px;max-width:1180px;margin:auto}
+.progress{height:9px;background:#e4eaf1;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--teal);width:0}
+.quizopt{display:block;margin:7px 0;padding:10px;border:1px solid var(--line);border-radius:9px;cursor:pointer}
+@media(max-width:600px){.wrap{padding:13px}section.panel{padding:15px}summary{padding:12px}.module-body{padding-left:14px}}
+</style></head>
+<body>
+<header><div class="eyebrow">Interactive learning programme · US workplace retirement</div>
+<h1>Workplace Investment Academy</h1>
+<p>From first principles to enterprise architecture. Learn the business, investments, goal-based recordkeeping, operations, controls, regulation and technology behind employer-sponsored retirement systems.</p></header>
+<div class="wrap">
+<nav id="tabs">
+<button class="active" data-tab="home">Academy home</button><button data-tab="roadmap">16-module roadmap</button><button data-tab="ecosystem">Ecosystem & flows</button><button data-tab="labs">Interactive labs</button><button data-tab="case">GlobalTech case</button><button data-tab="architecture">Architecture</button><button data-tab="regulation">US regulation</button><button data-tab="glossary">Glossary & references</button><button data-tab="fieldguide">Architect field guide</button>
+</nav>
+<section id="home" class="panel active">
+<span class="tag">Architect learning path</span><h2>What you will be able to do</h2>
+<p class="lead">Explain how a workplace retirement plan works, trace money and data through the ecosystem, model participant accounts and retirement goals, design safe integrations, translate regulatory obligations into controls, and defend an enterprise target-state architecture.</p>
+<div class="grid">
+<div class="card"><div class="metric">16</div><b>Learning modules</b><p>Foundations through digital assets and architecture.</p></div>
+<div class="card"><div class="metric">4</div><b>Learning levels</b><p>Beginner, domain practitioner, advanced engineer, architect.</p></div>
+<div class="card"><div class="metric">3</div><b>Python labs</b><p>Contribution accounting, retirement projections and reconciliation.</p></div>
+<div class="card"><div class="metric">1</div><b>Capstone case</b><p>Design the GlobalTech retirement platform.</p></div>
+</div>
+<h3>Suggested learning cadence</h3><p>Work through one module per 2–4 study sessions. For each topic: learn the business concept → draw the flow → inspect the data → identify controls and exceptions → complete the exercise → explain the architecture trade-offs.</p>
+<h3>Progress tracker</h3><p id="progressText">0 of 16 modules marked complete</p><div class="progress"><span id="progressBar"></span></div>
+<p><button class="btn primary" onclick="showTab('roadmap')">Start with module 01</button></p>
+<div class="callout"><b>Important:</b> This academy is educational, not legal, tax, investment or fiduciary advice. Plan terms and facts control. Confirm current requirements with qualified counsel, tax professionals and plan fiduciaries.</div>
+</section>
+<section id="roadmap" class="panel"><h2>Curriculum: beginner to architect</h2><p class="lead">Open a module to see its learning objectives and expected deliverable. Mark it complete as you study; progress is stored in this browser.</p>
+<div id="modules">
+    <details class="module" id="m01">
+      <summary><span class="num">01</span><span><strong>Workplace investment ecosystem</strong><small>Understand the employee, employer, plan sponsor, trustee, recordkeeper, TPA, custodian, asset manager and adviser. Map the money, data, decision rights and service-provider contracts. Distinguish plan assets from provider assets.</small></span></summary>
+      <div class="module-body">
+      <h4>Learning objectives</h4><ul><li>Explain the difference between plan sponsor, plan administrator, named fiduciary, trustee, recordkeeper, TPA, custodian and investment manager.</li><li>Trace participant money, investment instructions, operational data and control evidence independently.</li><li>Identify which party owns each decision and which system is authoritative.</li></ul>
+      <h4>Core concepts</h4><ul><li>Plan document and trust agreement define rights and responsibilities.</li><li>Service agreements define delegated services but do not automatically transfer fiduciary status.</li><li>The same provider may perform multiple roles; legal capacity matters more than brand name.</li><li>The recordkeeper's participant sub-ledger is not automatically the legal custody record.</li></ul>
+      <h4>Worked business walkthrough</h4><p>A participant elects a 6% salary deferral. Payroll calculates the deduction; the plan's rules determine the source and match; cash is remitted to the plan trust; the recordkeeper allocates participant-level amounts; investment orders are sent under the plan's investment structure; the custodian/trust records cash and assets; reconciliations confirm the end-to-end result.</p>
+      <h4>Architect questions</h4><ul><li>Who is the named plan administrator?</li><li>Who has discretion over investment menu selection?</li><li>Who has authority to release a distribution?</li><li>Which party confirms receipt of cash?</li><li>What happens if the recordkeeper's units do not reconcile to trust assets?</li></ul>
+      <h4>Practical exercise</h4><p>Create a RACI for enrollment, contribution collection, investment selection, fund trading, participant statements, claims and distributions. For each activity identify accountable party, performer, evidence and escalation route.</p>
+      <p><b>Expanded deliverable:</b> Ecosystem context diagram, service-provider RACI and money/data/control swimlanes.</p>
+      <p><b>Study checkpoint:</b> Explain the business rule, data involved, system of record, exception path, control evidence and architecture trade-off in your own words.</p>
+    <p>Deliverable: stakeholder map and responsibility matrix.</p><p><b>Architect lens:</b> identify the system of record, actor, business event, data contract, control point, failure mode and evidence needed to prove the process worked.</p></div>
+    </details>
+    <details class="module" id="m02">
+      <summary><span class="num">02</span><span><strong>Plan types and legal structures</strong><small>Compare defined contribution (DC) and defined benefit (DB); 401(k), 403(b), governmental 457(b), SIMPLE plans, IRAs and nonqualified deferred compensation. Learn qualified vs nonqualified, ERISA coverage, plan document hierarchy and trust concepts.</small></span></summary>
+      <div class="module-body">
+      <h4>Learning objectives</h4><ul><li>Distinguish DC from DB and qualified from nonqualified arrangements.</li><li>Explain why plan type, sponsor type and funding arrangement change regulatory applicability.</li><li>Recognize common US plan families and avoid treating all retirement arrangements as interchangeable.</li></ul>
+      <h4>Core concepts</h4><ul><li>DC plans define contributions and participant account outcomes; DB plans define a benefit formula.</li><li>401(k) is a DC plan feature/arrangement, not a synonym for every retirement plan.</li><li>403(b) commonly serves public education and certain tax-exempt employers; governmental 457(b) is a separate deferred compensation framework.</li><li>Nonqualified deferred compensation is not simply a second qualified plan; Section 409A may be relevant.</li><li>Governmental and church plans can have important ERISA coverage differences.</li></ul>
+      <h4>Worked business walkthrough</h4><p>Classify a fictional employer: a private corporation offers a 401(k); a public school offers a 403(b); a state government offers a governmental 457(b); a private employer promises an executive a deferred bonus under a nonqualified arrangement. The architecture should represent product/legal type explicitly and route rule sets accordingly.</p>
+      <h4>Architect questions</h4><ul><li>Is the arrangement ERISA-covered?</li><li>What is the plan type and tax code basis?</li><li>What is the source of each contribution?</li><li>Which limits and tests apply?</li><li>Which entity holds assets and who has a claim against them?</li></ul>
+      <h4>Practical exercise</h4><p>Build a plan taxonomy table with columns for sponsor type, plan type, ERISA status, tax framework, funding/asset arrangement, recordkeeping needs and key regulatory references.</p>
+      <p><b>Expanded deliverable:</b> Plan taxonomy, applicability decision tree and rule applicability matrix.</p>
+      <p><b>Study checkpoint:</b> Explain the business rule, data involved, system of record, exception path, control evidence and architecture trade-off in your own words.</p>
+    <p>Deliverable: plan taxonomy and applicability decision tree.</p><p><b>Architect lens:</b> identify the system of record, actor, business event, data contract, control point, failure mode and evidence needed to prove the process worked.</p></div>
+    </details>
+    <details class="module" id="m03">
+      <summary><span class="num">03</span><span><strong>Investment fundamentals</strong><small>Learn asset classes, equities, fixed income, cash, mutual funds, collective investment trusts (CITs), ETFs, target-date funds, risk/return, diversification, expense ratios, NAV and total return.</small></span></summary>
+      <div class="module-body">
+      <h4>Learning objectives</h4><ul><li>Explain asset classes, diversification, NAV, fund expenses and investment options.</li><li>Differentiate mutual funds, CITs, ETFs, stable value arrangements and target-date funds.</li><li>Understand how investment product characteristics affect recordkeeping and operations.</li></ul>
+      <h4>Core concepts</h4><ul><li>NAV is a per-share/unit valuation under the product's valuation policy; it is not necessarily continuously available.</li><li>A mutual fund, CIT and ETF can have different legal structures, valuation, trading and disclosure regimes.</li><li>Target-date funds generally adjust asset allocation over time; they do not guarantee retirement outcomes.</li><li>Investment return can be affected by fees, cash drag, timing, market movement and participant activity.</li></ul>
+      <h4>Worked business walkthrough</h4><p>A plan menu offers a US equity fund, bond fund, stable value option and target-date series. A participant allocates 60/30/10. Recordkeeping must retain election effective dates, map fund identifiers, use valid prices, calculate units and reflect later rebalances.</p>
+      <h4>Architect questions</h4><ul><li>What is the product's legal structure?</li><li>What is the price source and valuation timestamp?</li><li>Are orders forward-priced?</li><li>How are fees and distributions reflected?</li><li>What happens when a fund is closed or mapped?</li></ul>
+      <h4>Practical exercise</h4><p>Compare four hypothetical investment options across objective, risk, valuation frequency, liquidity, expense data, trading cut-off and operational dependencies.</p>
+      <p><b>Expanded deliverable:</b> Investment product catalogue and fund reference-data contract.</p>
+      <p><b>Study checkpoint:</b> Explain the business rule, data involved, system of record, exception path, control evidence and architecture trade-off in your own words.</p>
+    <p>Deliverable: investment menu comparison.</p><p><b>Architect lens:</b> identify the system of record, actor, business event, data contract, control point, failure mode and evidence needed to prove the process worked.</p></div>
+    </details>
+    <details class="module" id="m04">
+      <summary><span class="num">04</span><span><strong>Business models and economics</strong><small>Understand bundled and unbundled recordkeeping, TPA, trustee/custody, investment management, advisory and managed-account models. Analyze per-participant, asset-based, revenue-sharing and explicit fees; conflicts and fee transparency.</small></span></summary>
+      <div class="module-body">
+      <h4>Learning objectives</h4><ul><li>Compare bundled and unbundled service models.</li><li>Explain common fee models and potential conflicts.</li><li>Assess vendor selection and oversight from business, fiduciary and architecture perspectives.</li></ul>
+      <h4>Core concepts</h4><ul><li>Recordkeeping fees may be per participant, per account, asset-based, transaction-based or embedded/indirect.</li><li>Investment management fees are distinct from recordkeeping and advisory fees.</li><li>Revenue sharing and indirect compensation create transparency and allocation questions.</li><li>Bundled services can simplify integration but increase concentration and portability considerations.</li></ul>
+      <h4>Worked business walkthrough</h4><p>GlobalTech considers Provider A's bundled offer and Provider B's unbundled model. The comparison must normalize direct fees, investment expenses, indirect compensation, implementation costs, data access, exit rights, service levels and operational control responsibilities.</p>
+      <h4>Architect questions</h4><ul><li>Are fees reasonable for services provided?</li><li>Who receives indirect compensation?</li><li>How are plan-level fees allocated?</li><li>Can the plan export complete history and evidence?</li><li>What is the exit and conversion strategy?</li></ul>
+      <h4>Practical exercise</h4><p>Create a weighted vendor scorecard covering service quality, fees, fiduciary support, data portability, security, resilience, integration and exit costs.</p>
+      <p><b>Expanded deliverable:</b> Provider operating model, commercial fee map and vendor due-diligence scorecard.</p>
+      <p><b>Study checkpoint:</b> Explain the business rule, data involved, system of record, exception path, control evidence and architecture trade-off in your own words.</p>
+    <p>Deliverable: provider operating model and fee map.</p><p><b>Architect lens:</b> identify the system of record, actor, business event, data contract, control point, failure mode and evidence needed to prove the process worked.</p></div>
+    </details>
+    <details class="module" id="m05">
+      <summary><span class="num">05</span><span><strong>Recordkeeping foundations</strong><small>Model plan, employer group, participant, account, source, money type, investment option, position, transaction, beneficiary, vesting and status. Understand participant sub-ledgers, omnibus structures, unitization and book-of-record boundaries.</small></span></summary>
+      <div class="module-body">
+      <h4>Learning objectives</h4><ul><li>Model participant accounts, sources, money types, elections, transactions, units and positions.</li><li>Explain participant sub-ledger and omnibus recordkeeping.</li><li>Separate current balance, vested balance, available balance and projected retirement value.</li></ul>
+      <h4>Core concepts</h4><ul><li>A participant can have multiple sources: employee pre-tax, Roth, rollover, employer match and other plan-defined sources.</li><li>Vesting can differ by source and service history.</li><li>A position is not the same as a transaction; a balance is a result of posted activity and valuation.</li><li>An omnibus holding may aggregate assets while participant beneficial interests are tracked in sub-ledgers.</li><li>Effective-dated plan rules and reference data are essential for historical reproducibility.</li></ul>
+      <h4>Worked business walkthrough</h4><p>Participant P100 has $8,000 pre-tax, $2,000 Roth and $1,500 employer match, of which only $900 is vested. The system must preserve source-level balances and vesting rather than flattening everything into one amount.</p>
+      <h4>Architect questions</h4><ul><li>What is the primary key for a participant across acquisitions?</li><li>How are source balances represented?</li><li>How are corrections represented without deleting history?</li><li>How do you reconstruct a statement as of a prior date?</li><li>Which ledger is authoritative for cash and assets?</li></ul>
+      <h4>Practical exercise</h4><p>Design an ER model for Plan, Participant, Account, Source, InvestmentOption, Election, Transaction, Position, Price, VestingSchedule and Beneficiary.</p>
+      <p><b>Expanded deliverable:</b> Conceptual/logical data model, glossary and book-of-record matrix.</p>
+      <p><b>Study checkpoint:</b> Explain the business rule, data involved, system of record, exception path, control evidence and architecture trade-off in your own words.</p>
+    <p>Deliverable: conceptual domain model.</p><p><b>Architect lens:</b> identify the system of record, actor, business event, data contract, control point, failure mode and evidence needed to prove the process worked.</p></div>
+    </details>
+    <details class="module" id="m06">
+      <summary><span class="num">06</span><span><strong>Goal-based retirement recordkeeping</strong><small>Translate retirement goals into projected income, savings rate, target replacement ratio, retirement age, inflation, longevity and risk assumptions. Separate a planning projection from an account balance, guarantee or fiduciary recommendation.</small></span></summary>
+      <div class="module-body">
+      <h4>Learning objectives</h4><ul><li>Translate participant goals into measurable assumptions and scenario outputs.</li><li>Distinguish account recordkeeping from planning projections and personalized investment advice.</li><li>Design explainable, reproducible and appropriately caveated retirement projections.</li></ul>
+      <h4>Core concepts</h4><ul><li>Goal inputs may include retirement age, salary, contribution rate, employer match, starting balance, return assumptions, inflation, fees and longevity.</li><li>Nominal value differs from purchasing power in today's dollars.</li><li>Replacement ratio is a planning metric, not a guarantee of income adequacy.</li><li>A deterministic smooth-return model hides volatility and sequence-of-returns risk.</li><li>Assumptions require governance, versioning, suitability boundaries and clear disclosures.</li></ul>
+      <h4>Worked business walkthrough</h4><p>A 40-year-old participant has a $50,000 balance, contributes $600 monthly and expects to retire in 25 years. The planning service calculates multiple scenarios and a projected range, while the recordkeeping ledger continues to show actual transactions and market value.</p>
+      <h4>Architect questions</h4><ul><li>Which inputs are participant-supplied versus plan-derived?</li><li>Can the participant see and change assumptions?</li><li>How is inflation applied?</li><li>How are fees, contribution increases and employer match represented?</li><li>How is uncertainty communicated?</li></ul>
+      <h4>Practical exercise</h4><p>Create base, optimistic and conservative scenarios. Document all assumptions, output labels, limitations and version identifiers. Explain why the projected value must never overwrite the actual account balance.</p>
+      <p><b>Expanded deliverable:</b> Goal data model, assumption catalogue, projection API and participant disclosure design.</p>
+      <p><b>Study checkpoint:</b> Explain the business rule, data involved, system of record, exception path, control evidence and architecture trade-off in your own words.</p>
+    <p>Deliverable: participant goal model with assumptions and disclosures.</p><p><b>Architect lens:</b> identify the system of record, actor, business event, data contract, control point, failure mode and evidence needed to prove the process worked.</p></div>
+    </details>
+    <details class="module" id="m07">
+      <summary><span class="num">07</span><span><strong>Payroll and contribution processing</strong><small>Follow eligibility, enrollment, deferral election, payroll deduction, employer match, file/API intake, validation, suspense, correction, allocation and investment. Handle late/missing files, duplicate batches and payroll reversals.</small></span></summary>
+      <div class="module-body">
+      <h4>Learning objectives</h4><ul><li>Trace payroll deduction to posted participant contribution and invested position.</li><li>Design robust batch/API ingestion and correction processing.</li><li>Handle eligibility, limits, employer match, suspense and late/missing cash.</li></ul>
+      <h4>Core concepts</h4><ul><li>Payroll data and cash are related but separate control streams.</li><li>Batch-level and row-level idempotency prevent duplicate posting.</li><li>Contribution source and tax treatment must remain explicit.</li><li>Suspense is a controlled exception state, not a balancing account to hide breaks.</li><li>Effective dates and receipt dates may differ and must be retained.</li></ul>
+      <h4>Worked business walkthrough</h4><p>Payroll sends batch B-77 with 1,250 participant rows. The recordkeeper validates plan, participant, source and amount. 1,238 rows pass; 12 are rejected or held. The cash arrives one day later. The system posts valid rows only after defined controls and reconciles batch totals to cash.</p>
+      <h4>Architect questions</h4><ul><li>What key uniquely identifies a payroll row?</li><li>How are corrected files linked to original files?</li><li>Can a retry safely replay the same message?</li><li>How are unmatched cash and rejected rows resolved?</li><li>What evidence supports timely contribution handling?</li></ul>
+      <h4>Practical exercise</h4><p>Design an ingestion state machine: received → parsed → validated → matched to cash → accepted/held/rejected → posted → reconciled → closed. Include duplicate, correction and partial-batch paths.</p>
+      <p><b>Expanded deliverable:</b> Payroll interface specification, sequence diagram, idempotency design and exception taxonomy.</p>
+      <p><b>Study checkpoint:</b> Explain the business rule, data involved, system of record, exception path, control evidence and architecture trade-off in your own words.</p>
+    <p>Deliverable: contribution sequence and exception playbook.</p><p><b>Architect lens:</b> identify the system of record, actor, business event, data contract, control point, failure mode and evidence needed to prove the process worked.</p></div>
+    </details>
+    <details class="module" id="m08">
+      <summary><span class="num">08</span><span><strong>Investment processing and unit accounting</strong><small>Understand order cut-offs, trade date, NAV date, fund units, fractional shares, trade confirmation, settlement, cash, fees, dividends and corporate actions. Distinguish participant transaction posting from fund-level execution.</small></span></summary>
+      <div class="module-body">
+      <h4>Learning objectives</h4><ul><li>Explain order, trade, valuation, settlement and participant posting as distinct stages.</li><li>Calculate unit purchases and understand NAV timing.</li><li>Design controls for fund cut-offs, price corrections, fees and failed orders.</li></ul>
+      <h4>Core concepts</h4><ul><li>Participant instruction aggregation is not identical to fund-level execution.</li><li>Order date, trade date, NAV date and settlement date can differ.</li><li>Unit precision and rounding policies affect residual cash and reconciliation.</li><li>Price corrections and corporate actions require controlled revaluation or adjustment.</li><li>The participant display may be estimated/pending before final settlement.</li></ul>
+      <h4>Worked business walkthrough</h4><p>Participant contributions arrive before the fund cut-off. The recordkeeper aggregates purchases, sends an order, receives trade confirmation, receives the applicable NAV, calculates units, posts positions and reconciles cash and shares. A corrected NAV later triggers a controlled adjustment.</p>
+      <h4>Architect questions</h4><ul><li>Which price applies to each instruction?</li><li>What status is shown before final pricing?</li><li>How are late orders handled?</li><li>How are cancelled or rejected orders represented?</li><li>How are fractional units and residual cash handled?</li></ul>
+      <h4>Practical exercise</h4><p>Draw a sequence diagram across participant channel, recordkeeper, order router, fund/manager, trustee/custodian and pricing feed. Include a NAV correction branch.</p>
+      <p><b>Expanded deliverable:</b> Investment lifecycle state machine, order schema and price/position reconciliation controls.</p>
+      <p><b>Study checkpoint:</b> Explain the business rule, data involved, system of record, exception path, control evidence and architecture trade-off in your own words.</p>
+    <p>Deliverable: end-to-end investment transaction lifecycle.</p><p><b>Architect lens:</b> identify the system of record, actor, business event, data contract, control point, failure mode and evidence needed to prove the process worked.</p></div>
+    </details>
+    <details class="module" id="m09">
+      <summary><span class="num">09</span><span><strong>Distributions, loans and portability</strong><small>Study hardship and other withdrawals, loans, termination distributions, rollovers, required minimum distributions, beneficiary claims, QDROs and automatic portability. Model tax withholding, eligibility, approvals and payment controls.</small></span></summary>
+      <div class="module-body">
+      <h4>Learning objectives</h4><ul><li>Model loans, distributions, rollovers, RMDs, QDROs and beneficiary claims.</li><li>Understand why plan terms, tax rules and identity checks affect workflow.</li><li>Design auditable payment and liquidation state machines.</li></ul>
+      <h4>Core concepts</h4><ul><li>Eligibility and available balance are plan-rule outcomes, not merely account balance checks.</li><li>Vesting affects entitlement to employer contributions.</li><li>Direct rollover, participant payment and withholding have different handling.</li><li>A QDRO requires qualified-order administration and alternate-payee accounting.</li><li>Returned payments, cancelled checks and death claims require exception workflows.</li></ul>
+      <h4>Worked business walkthrough</h4><p>A terminated participant requests a distribution. The system verifies status, vested balance, outstanding loan, payment election, tax withholding and any hold. It obtains required approvals, liquidates investments, issues payment, updates participant records and supports tax reporting.</p>
+      <h4>Architect questions</h4><ul><li>What is the source of truth for employment status?</li><li>What prevents duplicate payment?</li><li>How are legal holds and QDROs enforced?</li><li>How are returned payments handled?</li><li>Which tax forms and reporting processes are in scope?</li></ul>
+      <h4>Practical exercise</h4><p>Build a distribution state machine with positive, negative and retry paths. Include dual control for payment release and reconciliation of liquidation to cash disbursement.</p>
+      <p><b>Expanded deliverable:</b> Distribution sequence, decision table, payment controls and exception runbook.</p>
+      <p><b>Study checkpoint:</b> Explain the business rule, data involved, system of record, exception path, control evidence and architecture trade-off in your own words.</p>
+    <p>Deliverable: distribution state machine.</p><p><b>Architect lens:</b> identify the system of record, actor, business event, data contract, control point, failure mode and evidence needed to prove the process worked.</p></div>
+    </details>
+    <details class="module" id="m10">
+      <summary><span class="num">10</span><span><strong>Enterprise recordkeeping architecture</strong><small>Design bounded contexts, participant/account services, plan rules, transaction ledger, investment engine, pricing, statements, workflow, document management, reporting and channel experiences. Define authoritative sources and data ownership.</small></span></summary>
+      <div class="module-body">
+      <h4>Learning objectives</h4><ul><li>Decompose the platform into bounded contexts and define system-of-record boundaries.</li><li>Choose appropriate architecture styles and consistency patterns.</li><li>Translate business capabilities into services, data stores and operational ownership.</li></ul>
+      <h4>Core concepts</h4><ul><li>Bounded contexts prevent overloaded domain models.</li><li>A modular monolith may be simpler than microservices for tightly coupled ledger operations.</li><li>Event sourcing is a pattern, not a requirement; immutable audit events can coexist with conventional relational systems.</li><li>Strong consistency is often needed within financial posting; eventual consistency may be acceptable for search and analytics.</li><li>Operational ownership and reconciliation matter as much as service decomposition.</li></ul>
+      <h4>Worked business walkthrough</h4><p>GlobalTech separates plan administration, participant recordkeeping, transaction processing, investment/pricing, goal planning, workflow and reporting. A command to post a contribution validates plan rules and creates a durable posting event before downstream views update.</p>
+      <h4>Architect questions</h4><ul><li>Where is the authoritative participant balance?</li><li>Which operations require ACID transactions?</li><li>How do services handle duplicate commands?</li><li>How is a plan-rule version selected?</li><li>How can operations replay or reconstruct a state?</li></ul>
+      <h4>Practical exercise</h4><p>Create a context map and architecture decision record comparing modular monolith, microservices and vendor platform options.</p>
+      <p><b>Expanded deliverable:</b> Logical architecture, deployment view, ADRs, NFR catalogue and ownership model.</p>
+      <p><b>Study checkpoint:</b> Explain the business rule, data involved, system of record, exception path, control evidence and architecture trade-off in your own words.</p>
+    <p>Deliverable: logical architecture and context map.</p><p><b>Architect lens:</b> identify the system of record, actor, business event, data contract, control point, failure mode and evidence needed to prove the process worked.</p></div>
+    </details>
+    <details class="module" id="m11">
+      <summary><span class="num">11</span><span><strong>Integration, data and interoperability</strong><small>Design payroll, HRIS, trust/custody, fund accounting, investment manager, banking and government interfaces. Compare APIs, SFTP/batch, event streaming, schemas, idempotency, versioning, ISO 20022 applicability and industry-specific formats.</small></span></summary>
+      <div class="module-body">
+      <h4>Learning objectives</h4><ul><li>Design partner integration patterns and canonical data contracts.</li><li>Compare synchronous APIs, batch files and event streaming.</li><li>Build reliable interoperability with versioning, idempotency, observability and replay.</li></ul>
+      <h4>Core concepts</h4><ul><li>Use APIs for request/response and near-real-time needs; batch may remain appropriate for payroll and partner processes.</li><li>Events communicate facts that have occurred; commands request actions.</li><li>Schema evolution must be backward-compatible or explicitly versioned.</li><li>OAuth/OIDC, mTLS, signed files, encryption and key rotation address different security layers.</li><li>ISO 20022 is relevant to certain financial messages but is not a universal retirement recordkeeping schema.</li></ul>
+      <h4>Worked business walkthrough</h4><p>Payroll sends a contribution batch; the recordkeeper returns row-level acknowledgements. A ContributionPosted event is published after ledger commit. Analytics consumes the event asynchronously; failed consumers retry from a durable stream without reposting the financial transaction.</p>
+      <h4>Architect questions</h4><ul><li>What are the delivery and ordering guarantees?</li><li>How is schema compatibility tested?</li><li>What correlation ID links file, cash and ledger?</li><li>How are partner outages handled?</li><li>How do you reconcile events lost outside the platform?</li></ul>
+      <h4>Practical exercise</h4><p>Design an API contract and event schema for ContributionReceived and ContributionPosted. Define error codes, idempotency key, version policy and retry semantics.</p>
+      <p><b>Expanded deliverable:</b> Interface catalogue, OpenAPI/event examples, partner onboarding and failure-mode matrix.</p>
+      <p><b>Study checkpoint:</b> Explain the business rule, data involved, system of record, exception path, control evidence and architecture trade-off in your own words.</p>
+    <p>Deliverable: interface catalogue and canonical event model.</p><p><b>Architect lens:</b> identify the system of record, actor, business event, data contract, control point, failure mode and evidence needed to prove the process worked.</p></div>
+    </details>
+    <details class="module" id="m12">
+      <summary><span class="num">12</span><span><strong>Accounting, reconciliation and controls</strong><small>Reconcile payroll to cash, cash to trust, trust to fund shares, fund positions to participant units, and participant ledger to statements. Learn double-entry concepts, suspense, breaks, tolerance, aging, evidence and operational control design.</small></span></summary>
+      <div class="module-body">
+      <h4>Learning objectives</h4><ul><li>Reconcile payroll, cash, trust, fund and participant records.</li><li>Explain ledger controls, suspense, break ageing and adjustment governance.</li><li>Design audit evidence and operational dashboards.</li></ul>
+      <h4>Core concepts</h4><ul><li>A reconciliation compares independent records; it does not automatically identify the correct side.</li><li>Control totals, counts, hash/checksum and row-level matching catch different failure types.</li><li>Timing differences must be classified and aged rather than ignored.</li><li>Adjustments require reason, authorization, effective date, source and audit trail.</li><li>Double-entry accounting concepts help reason about debits, credits and control accounts.</li></ul>
+      <h4>Worked business walkthrough</h4><p>Payroll says $125,000 was due. Participant allocations total $124,250; cash received is $125,000; trust cash shows $125,000; investment purchases are $124,000 with $1,000 residual cash. The $750 participant allocation break and $1,000 cash residual are distinct exceptions.</p>
+      <h4>Architect questions</h4><ul><li>Which reconciliations are daily versus periodic?</li><li>What is the materiality/tolerance policy?</li><li>Who can approve adjustments?</li><li>How are aged breaks escalated?</li><li>Can the result be reproduced from immutable snapshots?</li></ul>
+      <h4>Practical exercise</h4><p>Build a reconciliation matrix showing source, target, key, amount, timing, frequency, tolerance, owner, evidence and escalation SLA.</p>
+      <p><b>Expanded deliverable:</b> Reconciliation control framework, exception dashboard and adjustment policy.</p>
+      <p><b>Study checkpoint:</b> Explain the business rule, data involved, system of record, exception path, control evidence and architecture trade-off in your own words.</p>
+    <p>Deliverable: reconciliation control matrix.</p><p><b>Architect lens:</b> identify the system of record, actor, business event, data contract, control point, failure mode and evidence needed to prove the process worked.</p></div>
+    </details>
+    <details class="module" id="m13">
+      <summary><span class="num">13</span><span><strong>Security, privacy and resilience</strong><small>Apply least privilege, RBAC/ABAC, segregation of duties, encryption, secrets management, consent, PII minimization, retention, audit trails, threat modelling, BCP/DR, RTO/RPO, incident response and third-party risk.</small></span></summary>
+      <div class="module-body">
+      <h4>Learning objectives</h4><ul><li>Apply security and privacy controls to participant financial data.</li><li>Design resilience, observability, disaster recovery and third-party oversight.</li><li>Threat-model privileged workflows and AI-enabled operations.</li></ul>
+      <h4>Core concepts</h4><ul><li>RBAC maps permissions to roles; ABAC evaluates attributes and context.</li><li>Segregation of duties prevents one actor from initiating and approving sensitive actions.</li><li>Encryption at rest/in transit does not replace authorization or data minimization.</li><li>RTO is recovery time objective; RPO is recovery point objective.</li><li>Privacy applicability depends on entity, data and activity; do not assume HIPAA applies to all retirement records.</li></ul>
+      <h4>Worked business walkthrough</h4><p>An operations user investigates a participant distribution. The user can view masked data and create a case but cannot change bank instructions or approve payment. A second authorized reviewer approves. All access and actions are logged and monitored.</p>
+      <h4>Architect questions</h4><ul><li>Which data fields are sensitive and why?</li><li>Can support staff access all participants?</li><li>How are break-glass privileges monitored?</li><li>What is the recovery strategy for ledger and pricing services?</li><li>How are vendor incidents and concentration risk managed?</li></ul>
+      <h4>Practical exercise</h4><p>Create a threat model for changing participant bank instructions and releasing a distribution. Include abuse cases, mitigations, detective controls and evidence.</p>
+      <p><b>Expanded deliverable:</b> Security architecture, threat model, privacy data map, BCP/DR objectives and vendor controls.</p>
+      <p><b>Study checkpoint:</b> Explain the business rule, data involved, system of record, exception path, control evidence and architecture trade-off in your own words.</p>
+    <p>Deliverable: threat model and control architecture.</p><p><b>Architect lens:</b> identify the system of record, actor, business event, data contract, control point, failure mode and evidence needed to prove the process worked.</p></div>
+    </details>
+    <details class="module" id="m14">
+      <summary><span class="num">14</span><span><strong>US regulation and compliance engineering</strong><small>Map ERISA fiduciary duties, Internal Revenue Code qualification and limits, IRS operational rules, DOL disclosure/reporting, Form 5500, prohibited transactions, participant notices, SEC investment regulation, privacy and state/federal overlays. Separate legal advice from technology interpretation.</small></span></summary>
+      <div class="module-body">
+      <h4>Learning objectives</h4><ul><li>Navigate core ERISA, Internal Revenue Code, IRS, DOL and SEC concepts relevant to workplace plans.</li><li>Translate regulatory requirements into testable system controls.</li><li>Distinguish statute, regulation, agency guidance, plan terms and industry standards.</li></ul>
+      <h4>Core concepts</h4><ul><li>ERISA fiduciary status depends on functions and authority, not only job title.</li><li>Tax qualification rules affect contribution limits, testing, vesting and distributions.</li><li>Disclosure and reporting obligations have defined content, timing and recipient requirements.</li><li>SEC applicability depends on product, adviser, intermediary and activity.</li><li>SOC reports and NIST frameworks are assurance/control references, not statutes.</li></ul>
+      <h4>Worked business walkthrough</h4><p>A plan amendment changes the employer match formula effective January 1. The platform versions the rule, validates approval and communication, applies the correct rule by pay period/effective date, tests historical and future cases and preserves evidence.</p>
+      <h4>Architect questions</h4><ul><li>What is the primary legal source?</li><li>Does it apply to this plan and entity?</li><li>What plan provision operationalizes it?</li><li>Which system control enforces it?</li><li>What evidence proves the control operated?</li></ul>
+      <h4>Practical exercise</h4><p>Create a requirement-to-control traceability matrix for eligibility, contribution limits, participant disclosures, claims, fee disclosures and fiduciary oversight. Mark legal validation owner.</p>
+      <p><b>Expanded deliverable:</b> Regulatory applicability matrix, control library and compliance change-management workflow.</p>
+      <p><b>Study checkpoint:</b> Explain the business rule, data involved, system of record, exception path, control evidence and architecture trade-off in your own words.</p>
+    <p>Deliverable: requirement-to-control traceability matrix.</p><p><b>Architect lens:</b> identify the system of record, actor, business event, data contract, control point, failure mode and evidence needed to prove the process worked.</p></div>
+    </details>
+    <details class="module" id="m15">
+      <summary><span class="num">15</span><span><strong>Modern platforms, AI and automation</strong><small>Evaluate cloud-native architecture, microservices vs modular monolith, event-driven design, data platforms, RPA, LLM/RAG, agentic workflows, model risk, explainability, human approval, delegated authority and auditability.</small></span></summary>
+      <div class="module-body">
+      <h4>Learning objectives</h4><ul><li>Choose appropriate cloud, data and automation patterns for regulated financial operations.</li><li>Evaluate LLM, RAG and agentic workflows with bounded authority.</li><li>Design human oversight, auditability and safe failure for AI.</li></ul>
+      <h4>Core concepts</h4><ul><li>Use retrieval-augmented generation to ground responses in approved plan documents and procedures; retrieval quality and access filtering are critical.</li><li>An AI agent should have task-scoped delegated authority and tool allowlists.</li><li>Do not let a model invent plan rules, eligibility outcomes or payment instructions.</li><li>Consequential actions require deterministic validation and appropriate human approval.</li><li>Monitor accuracy, drift, unauthorized retrieval, prompt injection and workflow completion.</li></ul>
+      <h4>Worked business walkthrough</h4><p>A participant asks whether they can take a loan. The assistant retrieves the applicable plan loan policy and participant's permitted data, explains general eligibility, but submits a formal request only through a controlled workflow that rechecks authoritative data and requires required approvals.</p>
+      <h4>Architect questions</h4><ul><li>What can the agent read?</li><li>What can it change?</li><li>How is identity and consent verified?</li><li>What happens when retrieved sources conflict?</li><li>How are hallucinations and prompt injection contained?</li></ul>
+      <h4>Practical exercise</h4><p>Design an AI-assisted exception triage agent. Specify allowed data, tools, read/write permissions, confidence thresholds, human approval, audit event and rollback.</p>
+      <p><b>Expanded deliverable:</b> AI threat model, delegated-authority policy, RAG evaluation plan and human-in-the-loop workflow.</p>
+      <p><b>Study checkpoint:</b> Explain the business rule, data involved, system of record, exception path, control evidence and architecture trade-off in your own words.</p>
+    <p>Deliverable: governed AI use-case design.</p><p><b>Architect lens:</b> identify the system of record, actor, business event, data contract, control point, failure mode and evidence needed to prove the process worked.</p></div>
+    </details>
+    <details class="module" id="m16">
+      <summary><span class="num">16</span><span><strong>Digital assets and architect capstone</strong><small>Assess tokenized fund interests, DLT, smart-contract controls, custody, transfer agency, stablecoin payment rails and regulatory perimeter. Complete a target-state architecture, migration roadmap, operating model, NFRs, threat model and investment case.</small></span></summary>
+      <div class="module-body">
+      <h4>Learning objectives</h4><ul><li>Evaluate tokenization and DLT without confusing technical representation with legal ownership.</li><li>Identify custody, transfer agency, securities, payments and operational implications.</li><li>Produce an integrated architecture and migration recommendation.</li></ul>
+      <h4>Core concepts</h4><ul><li>A token may represent a claim or record; legal rights depend on governing documents and applicable law.</li><li>Smart contracts can automate rules but do not eliminate governance, error correction, identity, privacy or dispute resolution.</li><li>Stablecoin settlement is distinct from plan eligibility, investment selection and fiduciary duties.</li><li>Migration requires data lineage, opening-balance proof, parallel runs, reconciliation and sign-off.</li></ul>
+      <h4>Worked business walkthrough</h4><p>GlobalTech considers tokenized interests in a permitted investment vehicle. The architecture team assesses whether tokenization improves settlement or transparency enough to justify custody, transfer, privacy, interoperability and regulatory complexity. The team recommends a controlled pilot only if legal and operational prerequisites are met.</p>
+      <h4>Architect questions</h4><ul><li>What legal interest does the token represent?</li><li>Who is the authoritative register?</li><li>How are lost keys, reversals and court orders handled?</li><li>Can privacy and transfer restrictions be enforced?</li><li>What is the non-DLT alternative and its total cost?</li></ul>
+      <h4>Practical exercise</h4><p>Prepare a two-page architecture decision record comparing conventional fund servicing and tokenized representation, including benefits, risks, legal dependencies and exit strategy.</p>
+      <p><b>Expanded deliverable:</b> Target-state architecture, migration roadmap, ADRs, risk register, cost model and executive recommendation.</p>
+      <p><b>Study checkpoint:</b> Explain the business rule, data involved, system of record, exception path, control evidence and architecture trade-off in your own words.</p>
+    <p>Deliverable: enterprise solution architecture pack.</p><p><b>Architect lens:</b> identify the system of record, actor, business event, data contract, control point, failure mode and evidence needed to prove the process worked.</p></div>
+    </details></div></section>
+<section id="ecosystem" class="panel"><h2>Who does what – and where the money moves</h2>
+<p class="lead">The recordkeeper maintains participant-level records and calculations; the plan trust/custodian and investment vehicles hold or safeguard assets under their legal structures; investment managers make portfolio decisions within mandates.</p>
+<div class="flow"><div class="node"><b>Employer / Plan sponsor</b><br><small>Adopts plan, payroll and governance</small></div><div class="arrow">→</div><div class="node"><b>Participant</b><br><small>Enrolls, elects deferrals, chooses funds</small></div><div class="arrow">→</div><div class="node"><b>Payroll / HRIS</b><br><small>Deducts and transmits contributions</small></div></div>
+<div class="flow"><div class="node"><b>Recordkeeper</b><br><small>Eligibility, accounts, sources, units, statements</small></div><div class="arrow">↔</div><div class="node"><b>Trustee / Custodian</b><br><small>Trust assets, cash and safekeeping</small></div><div class="arrow">↔</div><div class="node"><b>Fund / Asset manager</b><br><small>Portfolio, valuation and trading</small></div></div>
+<h3>Three parallel flows</h3><div class="grid"><div class="card"><b>Money flow</b><p>Payroll deduction → plan trust → investment purchase → fund units/assets → distribution.</p></div><div class="card"><b>Data flow</b><p>Eligibility and elections → contribution file → transaction posting → positions and valuation → statements and reporting.</p></div><div class="card"><b>Control flow</b><p>Plan rules → validation → approvals → reconciliation → exception resolution → audit evidence.</p></div></div>
+<h3>Contribution lifecycle sequence</h3><ol><li>Employee makes a deferral election.</li><li>Payroll calculates deductions for the pay period.</li><li>Employer calculates match under plan rules.</li><li>Contribution data and cash are transmitted.</li><li>Recordkeeper validates participant, source, amount and effective date.</li><li>Invalid or unmatched items enter suspense; valid items are allocated.</li><li>Investment orders are aggregated and sent to the relevant investment vehicle.</li><li>Units and cash are reconciled; participant balances update.</li><li>Statements and participant views reflect the posted activity.</li></ol>
+<div class="callout">A key architecture rule: a successful file transfer is not proof that the correct cash was received, invested and credited to the correct participant.</div>
+</section>
+<section id="labs" class="panel"><h2>Interactive labs</h2><p class="lead">Change assumptions and observe the arithmetic. These simplified models are learning aids, not plan calculations or investment advice.</p>
+<div class="card"><h3>Lab A · Contribution unitization</h3>
+<label>Contribution ($): <output id="cOut">500</output></label><input id="contribution" type="range" min="50" max="3000" step="50" value="500">
+<label>Unit NAV ($): <output id="navOut">25.00</output></label><input id="nav" type="range" min="5" max="100" step=".5" value="25">
+<div class="result">Units purchased: <b id="units">20.0000</b><br>Illustrative investment value at trade NAV: <b id="value">$500.00</b></div></div>
+<div class="card"><h3>Lab B · Goal-based retirement projection</h3>
+<label>Current retirement balance ($)</label><input id="balance" type="number" value="50000" min="0">
+<label>Monthly contribution ($)</label><input id="monthly" type="number" value="600" min="0">
+<label>Years to retirement</label><input id="years" type="number" value="25" min="1" max="60">
+<label>Assumed annual return (%)</label><input id="rate" type="number" value="6" min="-50" max="30" step=".5">
+<label>Annual inflation (%)</label><input id="inflation" type="number" value="2.5" min="0" max="20" step=".1">
+<button class="btn primary" onclick="project()">Calculate projection</button>
+<div class="result" id="projection">Enter assumptions and calculate.</div>
+<p><small>Uses monthly compounding and end-of-month contributions; ignores fees, taxes, contribution increases, volatility and sequence risk. A smooth assumed return is not a forecast or guarantee.</small></p></div>
+<div class="card"><h3>Lab C · Reconciliation break finder</h3><p>Compare the payroll control total with participant allocation total.</p>
+<label>Payroll total ($)</label><input id="payroll" type="number" value="125000">
+<label>Allocated total ($)</label><input id="allocated" type="number" value="124250">
+<button class="btn primary" onclick="reconcile()">Reconcile</button><div class="result" id="recon">Difference: $750.00 – investigate before closing the batch.</div></div>
+<div class="card"><h3>Knowledge check</h3><p>Which statement best describes a recordkeeper?</p>
+<label class="quizopt"><input type="radio" name="quiz" value="a"> It always legally owns and safeguards every plan asset.</label>
+<label class="quizopt"><input type="radio" name="quiz" value="b"> It maintains plan and participant records and processes activity under the plan's rules and service model.</label>
+<label class="quizopt"><input type="radio" name="quiz" value="c"> It guarantees investment returns.</label>
+<button class="btn primary" onclick="quiz()">Check answer</button><p id="quizResult"></p></div>
+</section>
+<section id="case" class="panel"><h2>Longitudinal case study: GlobalTech Corporation</h2><p class="lead">Fictional employer with 50,000 employees, multiple payroll populations, a 401(k) plan, employer matching, a diversified investment menu and a recordkeeper transition programme.</p>
+<div class="grid"><div class="card"><b>Business goal</b><p>Improve participation, retirement readiness and operational transparency while reducing avoidable errors.</p></div><div class="card"><b>Technology challenge</b><p>Legacy batch files, fragmented participant data, inconsistent identifiers and manual reconciliation.</p></div><div class="card"><b>Control challenge</b><p>Prove contributions are timely, correctly sourced, invested and reflected in participant records.</p></div></div>
+<h3>Case episodes and exercises</h3>
+<table><tr><th>Episode</th><th>What to analyse</th><th>Architect exercise</th></tr>
+<tr><td>New hire enrollment</td><td>Eligibility, auto-enrollment, deferral, beneficiary and notices</td><td>Design enrollment state machine and consent/audit events</td></tr>
+<tr><td>First payroll</td><td>Employee deferral, employer match, file and cash</td><td>Design idempotent ingestion and suspense workflow</td></tr>
+<tr><td>Investment purchase</td><td>Fund election, NAV, units and trade date</td><td>Draw sequence across recordkeeper, trust and fund</td></tr>
+<tr><td>Goal review</td><td>Projected income, savings gap and assumptions</td><td>Design explainable projection service and participant disclosures</td></tr>
+<tr><td>Employee termination</td><td>Vesting, distribution choices and rollover</td><td>Model eligibility, approvals, tax and payment states</td></tr>
+<tr><td>Recordkeeper migration</td><td>Balances, history, elections, beneficiaries and blackout</td><td>Design conversion controls, parallel run and sign-off</td></tr>
+<tr><td>AI service assistant</td><td>Personal data, plan rules, authority and advice boundary</td><td>Design retrieval, least privilege, human escalation and evidence</td></tr></table>
+<h3>Capstone acceptance criteria</h3><ul><li>Every critical business event has an owner and traceable identifier.</li><li>Participant balances can be explained from transactions, units and prices.</li><li>Every money movement has a control total and reconciliation path.</li><li>Plan-rule changes are versioned and effective-dated.</li><li>Access and approvals are least-privilege and auditable.</li><li>Operational failures can be retried safely without duplicate posting.</li><li>Goal projections show assumptions, uncertainty and limitations.</li></ul>
+</section>
+<section id="architecture" class="panel"><h2>Reference architecture – logical view</h2><p class="lead">A starting point for design discussion, not a prescribed vendor topology. Keep bounded contexts and authoritative records explicit.</p>
+<div class="flow"><div class="node"><b>Experience channels</b><br><small>Participant, sponsor, adviser, operations</small></div><div class="arrow">↓</div><div class="node"><b>API gateway & identity</b><br><small>AuthN/AuthZ, consent, throttling</small></div></div>
+<div class="flow"><div class="node"><b>Plan administration</b><br><small>Eligibility, plan rules, enrollment</small></div><div class="node"><b>Participant recordkeeping</b><br><small>Accounts, sources, vesting, beneficiaries</small></div><div class="node"><b>Transaction processing</b><br><small>Contributions, exchanges, distributions</small></div></div>
+<div class="flow"><div class="node"><b>Investment & pricing</b><br><small>Orders, NAV, units, positions</small></div><div class="node"><b>Goal planning</b><br><small>Assumptions, projections, scenarios</small></div><div class="node"><b>Workflow & case mgmt</b><br><small>Exceptions, approvals, evidence</small></div></div>
+<div class="flow"><div class="node"><b>Integration fabric</b><br><small>API, SFTP, events, schema registry</small></div><div class="arrow">↔</div><div class="node"><b>External parties</b><br><small>Payroll, trust, custodian, funds, banks</small></div></div>
+<div class="flow"><div class="node"><b>Ledger / operational data</b><br><small>Immutable events, balances, audit</small></div><div class="node"><b>Analytics & reporting</b><br><small>Regulatory, sponsor, participant</small></div><div class="node"><b>Security & observability</b><br><small>Policy, SIEM, lineage, SLOs</small></div></div>
+<h3>Core design principles</h3><ol><li><b>Plan terms are executable configuration:</b> effective-dated rules, approvals and version history.</li><li><b>Ledger before dashboard:</b> balances derive from traceable posted events, not mutable display totals.</li><li><b>Exactly-once effects, not assumptions:</b> use idempotency keys, unique business identifiers and deduplication.</li><li><b>Separate order, execution and settlement:</b> preserve lifecycle status and timestamps.</li><li><b>Reconcile across boundaries:</b> payroll, cash, trust, fund and participant views.</li><li><b>Goal projection is not a promise:</b> disclose assumptions and avoid presenting deterministic output as certainty.</li><li><b>AI has bounded authority:</b> retrieve only permitted data, explain sources, escalate consequential actions and log decisions.</li></ol>
+<h3>Example canonical event</h3><pre style="white-space:pre-wrap;background:#f3f6fa;padding:14px;border-radius:10px">{
+  "eventType": "ContributionReceived",
+  "eventId": "evt-unique-id",
+  "planId": "plan-001",
+  "participantId": "part-0091",
+  "source": "EMPLOYEE_PRETAX",
+  "amount": 500.00,
+  "currency": "USD",
+  "payPeriodEnd": "2026-11-15",
+  "effectiveAt": "2026-11-20T14:30:00Z",
+  "idempotencyKey": "payroll-batch-44-row-91",
+  "correlationId": "corr-abc"
+}</pre><p><small>Illustrative schema only. Production contracts require validation, privacy classification, versioning, error semantics and controls.</small></p>
+</section>
+<section id="regulation" class="panel"><h2>US regulatory map</h2><p class="lead">Regulatory applicability depends on plan type, sponsor, funding, service-provider role and facts. Treat this as a study map, not a complete legal checklist.</p>
+<table><tr><th>Authority / law</th><th>What to learn</th><th>Architecture implication</th></tr>
+<tr><td>ERISA Title I</td><td>Fiduciary duties, reporting/disclosure, participation, vesting, claims and appeals; governmental and church-plan exceptions matter.</td><td>Governance evidence, plan document controls, disclosure delivery, claims workflow and auditability.</td></tr>
+<tr><td>Internal Revenue Code</td><td>401(a), 401(k), 402(g), 415, 401(m), 414(s), 411, 401(a)(9), 409A and correction rules as applicable.</td><td>Limits, testing, eligibility, vesting, tax-source accounting, distributions and effective-dated rules.</td></tr>
+<tr><td>IRS operational guidance</td><td>Plan qualification, operation, correction programmes, notices and annual limits.</td><td>Rule validation, exception queues, evidence, correction and reporting.</td></tr>
+<tr><td>DOL / EBSA</td><td>Fiduciary conduct, participant disclosures, service-provider compensation, cybersecurity guidance and Form 5500 ecosystem.</td><td>Fee data, disclosure generation, controls, vendor oversight and record retention.</td></tr>
+<tr><td>SEC / Investment Company Act / Advisers Act</td><td>Investment products, registered funds, advisers and securities activity; applicability depends on product and role.</td><td>Product eligibility, investment disclosures, adviser oversight and books/records where applicable.</td></tr>
+<tr><td>HIPAA / GLBA / state privacy laws</td><td>Do not assume every retirement plan record is automatically HIPAA-protected. Determine which entity, data and activity each law covers.</td><td>Data classification, purpose limitation, access controls, notices, retention and breach response.</td></tr>
+<tr><td>SOC 1 / SOC 2, NIST CSF</td><td>Assurance and control frameworks, not statutes in themselves.</td><td>Control objectives, evidence, vendor assurance and security governance.</td></tr></table>
+<div class="callout"><b>2026/2027 limit note:</b> The IRS search results report a 2026 elective deferral limit of $24,500 and 2027 limit of $25,500 for many 401(k), 403(b) and governmental 457(b) participants. The overall defined-contribution annual additions limit is reported as $72,000 for 2026, subject to the statutory rules and catch-up treatment. Always verify the applicable tax year and participant circumstances on the current IRS page before configuring production rules.</div>
+<h3>Official primary references</h3>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/faqs/retirement-plans-and-erisa">DOL – FAQs about Retirement Plans and ERISA</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.dol.gov/general/topic/retirement/erisa">DOL – ERISA overview</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.irs.gov/retirement-plans/irc-401k-plans-establishing-a-401k-plan">IRS – Establishing a 401(k) plan</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.irs.gov/retirement-plans/operating-a-401k-plan">IRS – Operating a 401(k) plan</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits">IRS – Contribution limits</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.dol.gov/agencies/ebsa/employers-and-advisers/plan-administration-and-compliance/reporting-and-filing/form-5500">DOL – Form 5500</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.irs.gov/retirement-plans/retirement-plan-reporting-and-disclosure">IRS – Retirement plan reporting and disclosure</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.irs.gov/retirement-plans/retirement-plan-fiduciary-responsibilities">IRS – Fiduciary responsibilities</a></li>
+</ul>
+</section>
+<section id="glossary" class="panel"><h2>Glossary and learning references</h2>
+<table><tr><th>Term</th><th>Plain-English meaning</th></tr>
+<tr><td>Plan sponsor</td><td>Employer or other eligible organization that establishes and maintains the plan.</td></tr><tr><td>Participant</td><td>Eligible employee or former employee with rights under the plan.</td></tr><tr><td>Recordkeeper</td><td>Service provider maintaining participant and plan records and processing plan activity.</td></tr><tr><td>Trustee</td><td>Person or institution holding plan assets in trust and carrying out trust duties.</td></tr><tr><td>Custodian</td><td>Safekeeps financial assets; role and legal capacity depend on arrangement.</td></tr><tr><td>TPA</td><td>Third-party administrator; performs specified plan administration services.</td></tr><tr><td>NAV</td><td>Net asset value per share/unit of a fund, calculated under its valuation rules.</td></tr><tr><td>Unitization</td><td>Representing an investment allocation as units multiplied by a unit value.</td></tr><tr><td>Vesting</td><td>When a participant obtains a nonforfeitable right to a benefit or contribution.</td></tr><tr><td>Omnibus account</td><td>A pooled account at an external institution with underlying beneficial interests tracked in sub-ledgers.</td></tr><tr><td>Suspense</td><td>Temporary holding or exception status for money/data not yet safely allocated.</td></tr><tr><td>QDRO</td><td>Qualified domestic relations order that may assign a portion of plan benefits to an alternate payee.</td></tr><tr><td>RMD</td><td>Required minimum distribution under applicable tax rules.</td></tr><tr><td>QDIA</td><td>Qualified default investment alternative, subject to specific regulatory conditions.</td></tr></table>
+<h3>Standards and conventions to investigate</h3><ul><li>ASC 962 and relevant US GAAP guidance for plan accounting and reporting; coordinate with accounting specialists.</li><li>FASB ASC 715 for employer accounting for pensions and other postretirement benefits.</li><li>ISO 20022 for financial messaging where supported and relevant; it is not a universal 401(k) recordkeeping data standard.</li><li>ACORD, DTCC and industry/provider-specific formats only where the relevant product and participants use them.</li><li>REST/JSON, OpenAPI, OAuth 2.0, OpenID Connect, SFTP and event-schema conventions for integration design.</li><li>NIST Cybersecurity Framework and NIST SP 800-series for security architecture.</li></ul>
+<h3>Study and practice checklist</h3><ul><li>Explain the difference between plan sponsor, plan administrator, named fiduciary, trustee and recordkeeper.</li><li>Draw the contribution lifecycle and identify each control boundary.</li><li>Calculate units and explain why a balance is not just a cash number.</li><li>Explain how goal projections differ from guaranteed benefits.</li><li>Design a retry-safe payroll ingestion flow.</li><li>Reconcile participant, trust and investment records.</li><li>Translate an ERISA/IRS obligation into system controls and evidence.</li><li>Present a target architecture with NFRs, risks, trade-offs and migration phases.</li></ul>
+</section>
+</div>
+
+<section id="fieldguide" class="panel">
+<h2>Architect field guide</h2>
+<p class="lead">A repeatable method for turning retirement-plan requirements into dependable platform capabilities.</p>
+<h3>Requirement-to-control traceability</h3>
+<div class="flow"><div class="node"><b>Legal source</b><br><small>Statute / regulation / guidance</small></div><div class="arrow">→</div><div class="node"><b>Plan provision</b><br><small>Documented rule</small></div><div class="arrow">→</div><div class="node"><b>Business process</b><br><small>Who does what, when</small></div><div class="arrow">→</div><div class="node"><b>System control</b><br><small>Validation / approval</small></div><div class="arrow">→</div><div class="node"><b>Evidence</b><br><small>Log / report / sign-off</small></div></div>
+<h3>Financial transaction design checklist</h3>
+<ol><li>Define business event, actor, plan, participant, source, amount, currency and effective date.</li><li>Validate authorization and plan-rule version before posting.</li><li>Apply idempotency and duplicate detection.</li><li>Record immutable transaction intent and outcome.</li><li>Separate pending, posted, reversed and corrected states.</li><li>Reconcile to independent external evidence.</li><li>Provide exception owner, SLA, escalation and approval path.</li><li>Make historical reconstruction and audit evidence possible.</li></ol>
+<h3>Architecture decision record template</h3>
+<table><tr><th>Field</th><th>What to write</th></tr><tr><td>Context</td><td>Business capability, scale, regulatory and operational constraints.</td></tr><tr><td>Decision</td><td>Selected pattern or technology and its boundaries.</td></tr><tr><td>Alternatives</td><td>At least two credible alternatives, including simpler options.</td></tr><tr><td>Consequences</td><td>Benefits, costs, risks, migration and operating model.</td></tr><tr><td>Controls</td><td>Authorization, reconciliation, observability, audit and recovery.</td></tr><tr><td>Validation</td><td>Proof-of-concept, performance, security and operational acceptance.</td></tr></table>
+<h3>Suggested weekly cadence</h3><ul><li>Session 1: business concepts and vocabulary.</li><li>Session 2: lifecycle diagram and worked example.</li><li>Session 3: data model, API or notebook lab.</li><li>Session 4: case-study exercise, control analysis and teach-back.</li></ul>
+</section>
+<footer>Workplace Investment Academy · Learning edition · Last curriculum review: November 2026. Laws, limits and agency guidance change; validate primary sources before operational use.</footer>
+<script>
+const tabs=[...document.querySelectorAll('nav button')];
+function showTab(id){document.querySelectorAll('section.panel').forEach(x=>x.classList.toggle('active',x.id===id));tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}
+tabs.forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function completed(){let a=JSON.parse(localStorage.getItem('wiaDone')||'[]');document.querySelectorAll('.module').forEach(m=>{let id=m.id;let old=m.querySelector('.done');if(old)old.remove();let label=document.createElement('label');label.className='done';label.style.margin='0 15px 12px 58px';label.innerHTML='<input type="checkbox" '+(a.includes(id)?'checked':'')+'> Mark module complete';label.querySelector('input').addEventListener('change',e=>{let x=JSON.parse(localStorage.getItem('wiaDone')||'[]');x=e.target.checked?[...new Set([...x,id])]:x.filter(v=>v!==id);localStorage.setItem('wiaDone',JSON.stringify(x));updateProgress()});m.appendChild(label)});updateProgress()}
+function updateProgress(){let a=JSON.parse(localStorage.getItem('wiaDone')||'[]');document.getElementById('progressText').textContent=a.length+' of 16 modules marked complete';document.getElementById('progressBar').style.width=(a.length/16*100)+'%'}
+function units(){let c=+document.getElementById('contribution').value,n=+document.getElementById('nav').value;document.getElementById('cOut').textContent=c;document.getElementById('navOut').textContent=n.toFixed(2);document.getElementById('units').textContent=(c/n).toFixed(4);document.getElementById('value').textContent='$'+c.toFixed(2)}
+document.getElementById('contribution').addEventListener('input',units);document.getElementById('nav').addEventListener('input',units);
+function project(){let b=+balance.value,m=+monthly.value,y=+years.value,r=+rate.value/100,i=+inflation.value/100;if(y<=0||m<0||b<0||r<=-1||i<0){projection.textContent='Please enter valid assumptions.';return}let n=y*12,rm=Math.pow(1+r,1/12)-1, fv=b*Math.pow(1+rm,n)+(rm===0?m*n:m*(Math.pow(1+rm,n)-1)/rm);let real=fv/Math.pow(1+i,y);projection.innerHTML='Projected nominal balance: <b>$'+fv.toLocaleString('en-US',{maximumFractionDigits:0})+'</b><br>Approximate purchasing-power equivalent in today’s dollars: <b>$'+real.toLocaleString('en-US',{maximumFractionDigits:0})+'</b><br>Total contributions (excluding starting balance): $'+(m*n).toLocaleString('en-US')+'.';}
+function reconcile(){let d=+payroll.value-(+allocated.value);recon.innerHTML='Difference: <b>$'+d.toFixed(2)+'</b> — '+(Math.abs(d)<.005?'Totals match; retain evidence and complete downstream checks.':'Investigate missing, duplicate, invalid or timing-difference items. Do not force-balance the ledger.')}
+function quiz(){let a=document.querySelector('input[name=quiz]:checked');quizResult.textContent=!a?'Choose an answer first.':a.value==='b'?'Correct. Recordkeeping duties depend on the contract and legal structure; recordkeeper does not automatically mean trustee or custodian.':'Not quite. Revisit the ecosystem roles.'}
+completed();units();
+</script></body></html>

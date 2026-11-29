@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Pipeline Architecture Masterclass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F3F6F8;--ink:#0F2233;--mute:#4B5E6E;--pipe:#1F5FBF;--valve:#C77700;--line:#C9D5DF;--panel:#FFFFFF;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.7 "Source Serif 4",Georgia,serif}
+h1,h2,h3,nav{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.wrap{display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px;max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;align-self:start;padding:32px 0;font-size:15px;max-height:100vh;overflow:auto}
+nav a{display:block;color:var(--mute);text-decoration:none;padding:5px 0 5px 12px;border-left:2px solid var(--line)}
+nav a:hover,nav a:focus-visible{color:var(--ink);border-color:var(--valve);outline:none}
+main{max-width:740px;padding:32px 0 96px}
+.hero{padding:40px 0 24px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.05;margin:0 0 16px;letter-spacing:-.02em}
+h2{font-size:1.9rem;margin:72px 0 8px;letter-spacing:-.01em;scroll-margin-top:16px}
+h3{font-size:1.2rem;margin:36px 0 4px}
+p{margin:12px 0}.lead{font-size:1.15rem;color:var(--mute)}
+.flow{width:100%;height:70px;margin:24px 0 0;overflow:hidden}
+.flow .dot{fill:var(--valve);animation:run 6s linear infinite}
+.flow .dot:nth-of-type(n+4){animation-delay:-3s}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(560px)}}
+@media (prefers-reduced-motion:reduce){.flow .dot{animation:none}}
+.mermaid{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;margin:20px 0;overflow-x:auto;text-align:center}
+.note{border-left:4px solid var(--valve);background:#FFF7E8;padding:4px 16px;margin:20px 0}
+.analogy{border-left:4px solid var(--pipe);background:#EAF1FB;padding:4px 16px;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:20px 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;background:var(--panel)}th{background:#E3EBF2}
+code{font:0.88em ui-monospace,Menlo,Consolas,monospace;background:#E3EBF2;padding:1px 5px;border-radius:3px}
+pre:not(.mermaid){background:#0F2233;color:#E8EEF3;padding:14px;border-radius:6px;overflow-x:auto;font-size:14px;line-height:1.5}pre code{background:none;padding:0}
+@media (max-width:820px){.wrap{display:block}nav{position:static;padding:16px 0}nav a{display:inline-block;border:0;padding:3px 10px 3px 0}}
+a:focus-visible{outline:2px solid var(--pipe);outline-offset:2px}
+</style></head><body><div class="wrap">
+<nav aria-label="Sections"><strong>Contents</strong>
+<a href="#start">Start here</a><a href="#storage">Data architectures</a><a href="#batch-stream">Batch vs stream</a><a href="#lambda">Lambda</a><a href="#kappa">Kappa</a><a href="#others">Gamma? Delta, Zeta</a><a href="#orch">Orchestration vs choreography</a><a href="#patterns">Patterns</a><a href="#case">Case study</a><a href="#lab">Run the labs</a><a href="#plan">Study plan</a><a href="#glossary">Glossary</a></nav>
+<main>
+<header class="hero"><h1>Data Pipeline Architecture Masterclass</h1>
+<p class="lead">From “what is a pipeline?” to Lambda, Kappa, orchestration and choreography. Plain English, diagrams, analogies, runnable labs.</p>
+<svg class="flow" viewBox="0 0 640 70" role="img" aria-label="Data flowing through a pipe"><rect x="0" y="28" width="640" height="14" rx="7" fill="#C9D5DF"/><circle class="dot" cx="20" cy="35" r="7"/><circle class="dot" cx="120" cy="35" r="7"/><circle class="dot" cx="220" cy="35" r="7"/><circle class="dot" cx="70" cy="35" r="7"/><circle class="dot" cx="170" cy="35" r="7"/><circle class="dot" cx="270" cy="35" r="7"/></svg></header>
+
+<h2 id="start">Start here: the water analogy</h2>
+<p>A <strong>data pipeline</strong> moves data from where it is created (apps, sensors, payments) to where it is useful (dashboards, models, alerts). Think of a city’s water system.</p>
+<div class="analogy"><p><strong>Analogy.</strong> Sources are rivers. Ingestion is the intake pipe. Storage is the reservoir. Processing is the treatment plant. Serving is the tap. <em>Batch</em> is a tanker truck delivering once a day. <em>Streaming</em> is a pipe that is always flowing. <em>Orchestration</em> is a control room with a schedule. <em>Choreography</em> is valves that react on their own when pressure changes.</p></div>
+<pre class="mermaid">flowchart LR
+A[Sources: apps, DBs, sensors] --> B[Ingest]
+B --> C[(Storage)]
+C --> D[Process / transform]
+D --> E[Serve: BI, APIs, ML]
+F{{Orchestrator or events}} -.controls.-> B
+F -.controls.-> D</pre>
+<p>Every architecture below is a different answer to two questions: <em>how fresh must the data be?</em> and <em>how do we keep results correct?</em></p>
+
+<h2 id="storage">Data architectures: where data lives</h2>
+<table><tr><th>Style</th><th>Idea</th><th>Best for</th><th>Watch out</th></tr>
+<tr><td>Data warehouse</td><td>Clean, modelled tables, SQL first</td><td>BI, finance reports</td><td>Rigid, costly for raw data</td></tr>
+<tr><td>Data lake</td><td>Cheap object storage, raw files</td><td>ML, logs, anything</td><td>Becomes a “swamp” without governance</td></tr>
+<tr><td>Lakehouse</td><td>Lake files plus a table format (Delta, Iceberg, Hudi) with transactions</td><td>One copy for BI and ML</td><td>Table-format maintenance</td></tr>
+<tr><td>Data mesh</td><td>Each business domain owns its data products</td><td>Large organisations</td><td>Needs culture change, not just tools</td></tr></table>
+<h3>Medallion layers (common in lakehouses)</h3>
+<pre class="mermaid">flowchart LR
+S[Sources] --> B[Bronze: raw, as received] --> Si[Silver: cleaned, deduplicated] --> G[Gold: business-ready aggregates] --> U[Dashboards / ML]</pre>
+<div class="analogy"><p><strong>Analogy.</strong> Bronze is crude oil, silver is refined fuel, gold is the petrol at the pump.</p></div>
+
+<h2 id="batch-stream">Batch vs stream</h2>
+<table><tr><th></th><th>Batch</th><th>Streaming</th></tr>
+<tr><td>Latency</td><td>Minutes to hours</td><td>Milliseconds to seconds</td></tr>
+<tr><td>Complexity</td><td>Lower, easy to rerun</td><td>Higher: ordering, late data, state</td></tr>
+<tr><td>Tools</td><td>Spark, dbt, SQL</td><td>Kafka, Flink, Spark Structured Streaming</td></tr>
+<tr><td>Correctness</td><td>Easy: reprocess everything</td><td>Needs windows, watermarks, idempotency</td></tr></table>
+<p>Key words: <strong>event time</strong> (when it happened) vs <strong>processing time</strong> (when we saw it); a <strong>watermark</strong> says “I’ve probably seen everything up to time T”; <strong>exactly-once</strong> in practice means at-least-once delivery plus idempotent writes.</p>
+
+<h2 id="lambda">Lambda architecture</h2>
+<p>Proposed by Nathan Marz. Run <em>two</em> paths over the same data: a slow, accurate <strong>batch layer</strong> and a fast, approximate <strong>speed layer</strong>. A <strong>serving layer</strong> merges both for queries.</p>
+<pre class="mermaid">flowchart LR
+S[Events] --> L[(Immutable log / master data)]
+L --> B[Batch layer: recompute all] --> BV[(Batch views)]
+L --> SP[Speed layer: recent only] --> RV[(Realtime views)]
+BV --> Q[Serving layer: merge]
+RV --> Q --> U[Query]</pre>
+<div class="analogy"><p><strong>Analogy.</strong> A newspaper and a live news ticker. The paper (batch) is checked and complete but old. The ticker (speed) is instant but may be corrected later. You read both.</p></div>
+<p><strong>Pros:</strong> accurate history, low latency for recent data, fault tolerant. <strong>Cons:</strong> two code paths that must give the same answer. This duplicated logic is the main reason teams leave it.</p>
+
+<h2 id="kappa">Kappa architecture</h2>
+<p>Proposed by Jay Kreps. Drop the batch layer. Keep <em>one</em> stream-processing path over a replayable log (like Kafka). To fix a bug or change logic, deploy a new version and <strong>replay</strong> the log into a new output, then switch over.</p>
+<pre class="mermaid">flowchart LR
+S[Events] --> K[(Replayable log: Kafka / Redpanda)]
+K --> P1[Stream job v1] --> T1[(Table v1)]
+K -.replay from start.-> P2[Stream job v2] --> T2[(Table v2)]
+T2 --> U[Serving]</pre>
+<div class="analogy"><p><strong>Analogy.</strong> A security camera recording. Want to count visitors differently? Rewind the tape and rewatch with the new rule. No separate daily report needed.</p></div>
+<p><strong>Pros:</strong> one codebase. <strong>Cons:</strong> needs long log retention, replays can be slow and costly, and complex historical jobs are awkward as streams.</p>
+
+<h2 id="others">What about “Gamma”? Delta and Zeta</h2>
+<div class="note"><p>“Gamma architecture” is not an established standard name. You may mean <strong>Delta architecture</strong> (a lakehouse that unifies batch and streaming on one table format) or <strong>Zeta architecture</strong> (a broader enterprise design with a global resource manager, shared storage, a rules engine and more). Check where you saw the term.</p></div>
+<table><tr><th></th><th>Lambda</th><th>Kappa</th><th>Delta (lakehouse)</th></tr>
+<tr><td>Paths</td><td>Two</td><td>One (stream)</td><td>One table, batch and stream both read and write</td></tr>
+<tr><td>Reprocessing</td><td>Batch layer</td><td>Replay log</td><td>Time travel, rewrite partitions</td></tr>
+<tr><td>Main cost</td><td>Duplicate logic</td><td>Log retention, replay time</td><td>Table maintenance</td></tr></table>
+
+<h2 id="orch">Orchestration vs choreography</h2>
+<p>These describe <em>how steps coordinate</em>, in pipelines and in microservices.</p>
+<pre class="mermaid">flowchart TB
+subgraph Orchestration
+O[Orchestrator: Airflow, Dagster] --> a1[Extract] --> a2[Transform] --> a3[Load]
+end
+subgraph Choreography
+e1[Order placed event] --> s1[Billing service]
+e1 --> s2[Inventory service]
+s1 --> e2[Payment done event] --> s3[Shipping service]
+end</pre>
+<table><tr><th></th><th>Orchestration</th><th>Choreography</th></tr>
+<tr><td>Control</td><td>Central brain tells each step what to do</td><td>Each service reacts to events</td></tr>
+<tr><td>Visibility</td><td>Easy: one place to see the flow</td><td>Hard: flow is implicit, needs tracing</td></tr>
+<tr><td>Coupling</td><td>Workers depend on the orchestrator</td><td>Loose, but event contracts matter</td></tr>
+<tr><td>Failure</td><td>Orchestrator must be protected</td><td>Hard to find where a chain stopped</td></tr>
+<tr><td>Typical tools</td><td>Airflow, Dagster, Prefect, Temporal</td><td>Kafka, SNS/SQS, EventBridge</td></tr></table>
+<div class="analogy"><p><strong>Analogy.</strong> An orchestra with a conductor versus a jazz band that listens to each other. Use the conductor for scheduled data jobs with dependencies. Use the band when independent teams own independent services.</p></div>
+
+<h2 id="patterns">Design and implementation patterns</h2>
+<table><tr><th>Pattern</th><th>Problem it solves</th><th>How</th></tr>
+<tr><td>Idempotent writes</td><td>Retries create duplicates</td><td>Upsert by a unique key so repeating is harmless</td></tr>
+<tr><td>Change Data Capture (CDC)</td><td>Copy DB changes without polling</td><td>Read the DB log (Debezium) and emit events</td></tr>
+<tr><td>Outbox</td><td>Save to DB and publish event atomically</td><td>Write the event to an outbox table in the same transaction, relay it to the broker</td></tr>
+<tr><td>Saga</td><td>Multi-service transaction without 2PC</td><td>Local steps with compensating actions on failure</td></tr>
+<tr><td>Dead-letter queue</td><td>One bad message blocks everything</td><td>Move it aside after N retries and alert</td></tr>
+<tr><td>Backfill / replay</td><td>Fix history after a bug</td><td>Re-run by date partition; outputs must be idempotent</td></tr>
+<tr><td>Schema registry</td><td>Producers break consumers</td><td>Versioned schemas with compatibility checks</td></tr>
+<tr><td>Data quality gates</td><td>Bad data reaches dashboards</td><td>Validate between layers, quarantine failures</td></tr></table>
+<h3>Choosing quickly</h3>
+<pre class="mermaid">flowchart TD
+Q1{Need results in seconds?} -- No --> BT[Batch + orchestrator + medallion]
+Q1 -- Yes --> Q2{Can logic be expressed as streaming?}
+Q2 -- Yes --> KP[Kappa on a replayable log]
+Q2 -- Partly --> LM[Lambda, or lakehouse with streaming + batch]
+Q2 -- Unsure --> BT</pre>
+
+<h2 id="case">Case study: ride-hailing company</h2>
+<p><strong>Needs:</strong> live driver map (seconds), surge pricing (seconds to a minute), daily finance reports (accuracy matters), fraud alerts (seconds).</p>
+<pre class="mermaid">flowchart LR
+App[Rider and driver apps] --> API[Services] --> DB[(Trips DB)]
+DB -- CDC --> K[(Kafka)]
+App -- GPS events --> K
+K --> F[Stream job: surge, fraud] --> R[(Redis / serving)]
+K --> L[(Lake: bronze)] --> D[dbt / Spark: silver, gold] --> W[(Warehouse)] --> BI[Finance dashboards]
+AF{{Airflow}} -.schedules.-> D</pre>
+<p><strong>Reading it:</strong> the hot path (Kafka, stream job, Redis) is Kappa-like. The cold path (lake, dbt, warehouse, run by Airflow) is batch and acts as the accurate record. Together this is a pragmatic Lambda-style design. Services publish events (choreography); the data team’s nightly jobs are orchestrated.</p>
+<p><strong>Trade-offs to discuss:</strong> surge numbers are approximate in real time and corrected nightly; GPS data is high volume so retention is short; fraud rules are versioned so they can be replayed.</p>
+
+<h2 id="lab">Run the labs locally</h2>
+<pre><code>make up      # site, JupyterLab, Postgres, Redpanda
+make test    # executes every notebook headlessly
+make down</code></pre>
+<p>Site: <code>http://localhost:8080</code>. JupyterLab: <code>http://localhost:8888</code> (token <code>masterclass</code>). Inspect Redpanda with <code>docker compose exec redpanda rpk topic list</code>. Notebooks: <code>01_lambda_vs_kappa</code> (same answer, two designs), <code>02_orchestration_vs_choreography</code> (DAG runner vs event bus), <code>03_idempotency_and_replay</code> (why retries and replays are safe). <code>04_medallion_layers</code> (clean, dedupe, quarantine, gate), <code>05_saga_compensation</code> (undo on failure), <code>06_kafka_kappa_replay</code> (real Redpanda topic, replay with new logic) and <code>07_outbox_postgres</code> (atomic save plus event). Notebooks 06 and 07 need <code>make up</code>; without it they skip.</p>
+
+<h2 id="plan">Study plan (4 weeks)</h2>
+<p><strong>Week 1:</strong> read Start here, storage styles, batch vs stream; run notebook 01. <strong>Week 2:</strong> Lambda and Kappa; build a three-task DAG in Airflow or Dagster. <strong>Week 3:</strong> choreography and patterns, notebooks 02 and 03; produce and consume a Redpanda topic. <strong>Week 4:</strong> redraw the case study for a domain you know and write a one-page decision record explaining your choices.</p>
+<p>Good books: <em>Designing Data-Intensive Applications</em> (Kleppmann), <em>Fundamentals of Data Engineering</em> (Reis and Housley), <em>Big Data</em> (Marz and Warren).</p>
+
+<h2 id="glossary">Glossary</h2>
+<table><tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Event</td><td>A fact that happened; never changed afterwards</td></tr><tr><td>Topic / partition</td><td>Named log, split for parallelism; order is guaranteed only within a partition</td></tr>
+<tr><td>Consumer group</td><td>Workers sharing a topic’s partitions</td></tr><tr><td>DAG</td><td>Tasks with dependencies and no cycles</td></tr>
+<tr><td>Watermark</td><td>Progress marker for event time</td></tr><tr><td>Late data</td><td>Event arriving after its window was closed</td></tr>
+<tr><td>Backpressure</td><td>Downstream telling upstream to slow down</td></tr><tr><td>Exactly-once</td><td>At-least-once delivery plus idempotent processing</td></tr></table>
+</main></div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>if(window.mermaid){mermaid.initialize({startOnLoad:true,theme:'base',themeVariables:{primaryColor:'#EAF1FB',primaryBorderColor:'#1F5FBF',lineColor:'#4B5E6E',fontFamily:'system-ui,sans-serif'}})}</script>
+</body></html>

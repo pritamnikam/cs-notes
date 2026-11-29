@@ -1,0 +1,62 @@
+services:
+  redpanda:
+    image: redpandadata/redpanda:v24.3.2
+    command:
+      - redpanda
+      - start
+      - --overprovisioned
+      - --smp
+      - "1"
+      - --memory
+      - 1G
+      - --reserve-memory
+      - 0M
+      - --node-id
+      - "0"
+      - --check=false
+      - --kafka-addr
+      - PLAINTEXT://0.0.0.0:9092,OUTSIDE://0.0.0.0:19092
+      - --advertise-kafka-addr
+      - PLAINTEXT://redpanda:9092,OUTSIDE://localhost:19092
+    ports:
+      - "9092:9092"
+      - "19092:19092"
+      - "9644:9644"
+    volumes:
+      - redpanda_data:/var/lib/redpanda/data
+  console:
+    image: redpandadata/console:v2.8.1
+    depends_on: [redpanda]
+    environment:
+      KAFKA_BROKERS: redpanda:9092
+    ports: ["8080:8080"]
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: learner
+      POSTGRES_PASSWORD: learner_local_only
+      POSTGRES_DB: learning
+    ports: ["5432:5432"]
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  minio:
+    image: minio/minio:RELEASE.2024-12-18T13-15-44Z
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin_local_only
+    ports: ["9000:9000","9001:9001"]
+    volumes:
+      - minio_data:/data
+  jupyter:
+    build: .
+    working_dir: /workspace
+    command: jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root --ServerApp.token=local-learning
+    ports: ["8888:8888"]
+    volumes:
+      - ./:/workspace
+    depends_on: [redpanda, postgres, minio]
+volumes:
+  redpanda_data:
+  postgres_data:
+  minio_data:
