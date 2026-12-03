@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mapping business capabilities to COBOL artifacts</title>
+<style>
+:root{--bg:#faf9f5;--card:#fff;--tx:#1f1e1d;--mu:#5f5e5a;--bd:#d9d6cc;--ac:#534ab7;--ac2:#0f6e56;--soft:#eeedfe;--soft2:#e1f5ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1e1d;--card:#2c2c2a;--tx:#f1efe8;--mu:#b4b2a9;--bd:#444441;--ac:#afa9ec;--ac2:#5dcaa5;--soft:#26215c;--soft2:#04342c}}
+:root[data-theme="dark"]{--bg:#1f1e1d;--card:#2c2c2a;--tx:#f1efe8;--mu:#b4b2a9;--bd:#444441;--ac:#afa9ec;--ac2:#5dcaa5;--soft:#26215c;--soft2:#04342c}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;border-bottom:1px solid var(--bd);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+header b{font-weight:500}.dots{display:flex;gap:6px;flex-wrap:wrap}.dots button{width:10px;height:10px;border-radius:50%;border:1px solid var(--ac);background:none;padding:0;cursor:pointer}.dots button.on{background:var(--ac)}
+main{max-width:980px;margin:0 auto;padding:24px 20px 90px}
+section{display:none}section.on{display:block}
+h1{font-size:34px;font-weight:500;line-height:1.2;margin:.2em 0}h2{font-size:26px;font-weight:500;margin:0 0 12px}h3{font-size:17px;font-weight:500;margin:0 0 6px}
+.mu{color:var(--mu)}.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px}.c.a{background:var(--soft)}.c.b{background:var(--soft2)}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--bd);border-radius:20px;padding:1px 10px;margin:2px 4px 2px 0;color:var(--mu)}
+ul{margin:6px 0;padding-left:20px}li{margin:3px 0}table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid var(--bd);padding:7px 8px;text-align:left}th{font-weight:500}
+.wrap{overflow-x:auto}code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:var(--soft);padding:1px 5px;border-radius:4px}pre{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:12px;overflow-x:auto;font-size:13px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:10px;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--bd)}
+nav button,.btn{font:inherit;padding:6px 18px;border-radius:8px;border:1px solid var(--ac);background:var(--card);color:var(--tx);cursor:pointer}nav button:disabled{opacity:.4}
+.row{display:flex;align-items:center;gap:8px;margin:4px 0}.bar{height:20px;border-radius:4px;background:var(--ac);min-width:2px}.lab{width:92px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+label{display:block;font-size:14px;margin:6px 0}input[type=range]{width:100%}
+.flow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.flow span.n{padding:6px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--card);font-size:14px}.flow .ar{color:var(--mu)}
+.fig{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px;margin:14px 0}.fig svg{width:100%;height:auto;display:block}.fig text{fill:var(--tx);font:13px system-ui,sans-serif}.fig .s{font-size:11px;fill:var(--mu)}.fig .t{font-weight:500}.fig .b0{fill:var(--card);stroke:var(--bd)}.fig .b1{fill:var(--soft);stroke:var(--ac)}.fig .b2{fill:var(--soft2);stroke:var(--ac2)}.fig .ln{stroke:var(--mu);stroke-width:1.3;fill:none}.fig .ds{stroke-dasharray:4 4}.fig .gx{opacity:.2;transition:opacity .3s}.fig.on .gx{opacity:1}.cap{font-size:13px;color:var(--mu);margin:4px 2px 0}
+</style></head><body>
+<header><b>COBOL capability mapping</b><div class="dots" id="dots"></div></header>
+<main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs></svg>
+<section><h1>Finding the code behind a business capability</h1>
+<p class="mu">Hybrid retrieval, code structure and calibrated confidence for 40-year-old COBOL estates.</p>
+<div class="fig"><svg viewBox="0 0 640 175" role="img" aria-label="A tangled legacy code base is mapped to business capabilities and their artifacts"><path class="ln" opacity=".6" d="M40 40L90 90L60 130L120 60L150 120L100 30L170 80L40 40M90 90L150 120M60 130L170 80M120 60L60 130"/><g class="b0"><circle cx="40" cy="40" r="7"/><circle cx="90" cy="90" r="7"/><circle cx="60" cy="130" r="7"/><circle cx="120" cy="60" r="7"/><circle cx="150" cy="120" r="7"/><circle cx="100" cy="30" r="7"/><circle cx="170" cy="80" r="7"/></g><text class="s" x="105" y="166" text-anchor="middle">40 years of COBOL, unclear links</text><path class="ln" d="M205 85H300" marker-end="url(#ah)"/><text class="s" x="252" y="74" text-anchor="middle">search + structure</text><rect class="b1" x="325" y="12" width="150" height="34" rx="6"/><text class="t" x="400" y="34" text-anchor="middle">Claims adjudication</text><rect class="b2" x="325" y="70" width="150" height="34" rx="6"/><text class="t" x="400" y="92" text-anchor="middle">Premium billing</text><rect class="b1" x="325" y="128" width="150" height="34" rx="6"/><text class="t" x="400" y="150" text-anchor="middle">Customer servicing</text><path class="ln" d="M475 29H520M475 87H520M475 145H520"/><g class="b1"><circle cx="530" cy="29" r="7"/><circle cx="560" cy="29" r="7"/><circle cx="590" cy="29" r="7"/><circle cx="620" cy="29" r="7"/><circle cx="530" cy="145" r="7"/><circle cx="560" cy="145" r="7"/></g><g class="b2"><circle cx="530" cy="87" r="7"/><circle cx="560" cy="87" r="7"/><circle cx="590" cy="87" r="7"/></g></svg></div>
+<div class="g"><div class="c a"><h3>Question we answer</h3>“Which programs, JCLs and copybooks implement <i>Claims adjudication</i>?”</div>
+<div class="c b"><h3>Goal</h3>A trustworthy, complete list, with a confidence score, and far less SME time.</div></div>
+<p class="mu">Use ← → keys or the buttons to move through the slides.</p></section>
+
+<section><h2>The problem in plain English</h2>
+<div class="g"><div class="c"><h3>What we have</h3><ul><li>Millions of lines of COBOL, touched by thousands of engineers</li><li>Docs that are sparse and out of date</li><li>Many ways in: MAVI screens, batch JCL, CRUD abstractions</li></ul></div>
+<div class="c"><h3>What we need</h3><ul><li>Business capability → artifact coverage</li><li>High recall: a missed program is a missed dependency</li><li>Evidence an SME can verify quickly</li></ul></div></div>
+<div class="fig"><svg viewBox="0 0 640 190" role="img" aria-label="A business capability has no documented link to the many code entry points and artifacts"><rect class="b1" x="10" y="68" width="130" height="54" rx="8"/><text class="t" x="75" y="90" text-anchor="middle">Business</text><text class="t" x="75" y="108" text-anchor="middle">capability</text><g class="b0"><rect x="225" y="12" width="130" height="36" rx="6"/><rect x="225" y="77" width="130" height="36" rx="6"/><rect x="225" y="142" width="130" height="36" rx="6"/></g><text x="290" y="35" text-anchor="middle">MAVI screen</text><text x="290" y="100" text-anchor="middle">JCL batch job</text><text x="290" y="165" text-anchor="middle">CRUD service</text><path class="ln ds" d="M140 85L225 30M140 95H225M140 105L225 160"/><text class="s" x="182" y="62" text-anchor="middle">?</text><text class="s" x="182" y="88" text-anchor="middle">?</text><text class="s" x="182" y="140" text-anchor="middle">?</text><g class="b2"><rect x="470" y="12" width="150" height="36" rx="6"/><rect x="470" y="77" width="150" height="36" rx="6"/><rect x="470" y="142" width="150" height="36" rx="6"/></g><text x="545" y="35" text-anchor="middle">Programs</text><text x="545" y="100" text-anchor="middle">Copybooks</text><text x="545" y="165" text-anchor="middle">DB2 / VSAM / datasets</text><path class="ln" d="M355 30H468M355 95H468M355 160H468M355 30L468 95M355 95L468 160M355 160L468 30" marker-end="url(#ah)" opacity=".7"/></svg><div class="cap">Many entry paths reach overlapping code, and no documented link joins it back to the business term.</div></div>
+<h3 style="margin-top:16px">Why it is hard</h3>
+<span class="tag">vocabulary gap</span><span class="tag">many-to-many mapping</span><span class="tag">indirect call paths</span><span class="tag">giant multi-purpose programs</span><span class="tag">LLM summary errors</span><span class="tag">no ground truth</span>
+<p><b style="font-weight:500">Business value:</b> capability-by-capability modernization, impact analysis, test scoping, knowledge retention, audit traceability.</p></section>
+
+<section><h2>Research domain</h2>
+<div class="g"><div class="c a"><h3>Feature / concept location</h3>Find the code that implements a concept. Classic approaches use information retrieval, static analysis and dynamic traces.</div>
+<div class="c a"><h3>Traceability recovery</h3>Link requirements or documentation to source code, often with LSI or probabilistic IR.</div>
+<div class="c b"><h3>Modern retrieval</h3>Dense embeddings, hybrid lexical + semantic search, rank fusion, cross-encoder reranking.</div>
+<div class="c b"><h3>LLM-assisted comprehension</h3>Summaries, GraphRAG, agentic code investigation, LLM-as-judge.</div></div>
+<div class="fig"><svg viewBox="0 0 640 250" role="img" aria-label="Three families of evidence overlap: text, code structure and runtime"><circle cx="240" cy="95" r="75" fill="var(--ac)" fill-opacity=".2" stroke="var(--ac)"/><circle cx="400" cy="95" r="75" fill="var(--ac2)" fill-opacity=".2" stroke="var(--ac2)"/><circle cx="320" cy="165" r="75" fill="var(--mu)" fill-opacity=".18" stroke="var(--mu)"/><text class="t" x="195" y="80" text-anchor="middle">Text signals</text><text class="s" x="195" y="97" text-anchor="middle">summaries, names</text><text class="t" x="445" y="80" text-anchor="middle">Code structure</text><text class="s" x="445" y="97" text-anchor="middle">calls, copybooks, data</text><text class="t" x="320" y="212" text-anchor="middle">Runtime evidence</text><text class="s" x="320" y="229" text-anchor="middle">job logs, traces</text><text class="t" x="320" y="128" text-anchor="middle">Our target</text><text class="s" x="320" y="144" text-anchor="middle">combine them</text><text class="s" x="20" y="30">Feature location research:</text><text class="s" x="20" y="46">IR, static and dynamic analysis</text></svg><div class="cap">Combining all three signals beats any single one in the feature-location literature.</div></div>
+<p class="mu">Takeaway: our problem is a known research problem, and the literature says combining text, structure and runtime evidence beats any single signal.</p></section>
+
+<section><h2>Current approach</h2>
+<div class="flow"><span class="n">COBOL artifact</span><span class="ar">→</span><span class="n">LLM business summary</span><span class="ar">→</span><span class="n">embedding + text index</span></div>
+<div class="g" style="margin-top:14px"><div class="c"><h3>Semantic</h3>Cosine similarity between capability and artifact summaries.<br><span class="mu">+ bridges vocabulary · − misses exact terms</span></div>
+<div class="c"><h3>Keyword (BM25)</h3>Term matching on summaries.<br><span class="mu">+ exact, explainable · − fails when words differ</span></div>
+<div class="c"><h3>Hybrid</h3>RRF fusion, then reranking.<br><span class="mu">+ strong recall · − blind to code structure</span></div></div>
+<div class="fig"><svg viewBox="0 0 640 200" role="img" aria-label="Capability summary goes to semantic and keyword search, fused by RRF, then reranked"><rect class="b1" x="10" y="80" width="100" height="40" rx="6"/><text class="t" x="60" y="104" text-anchor="middle">Capability</text><rect class="b0" x="150" y="28" width="130" height="44" rx="6"/><text x="215" y="48" text-anchor="middle">Semantic</text><text class="s" x="215" y="63" text-anchor="middle">cosine on embeddings</text><rect class="b0" x="150" y="128" width="130" height="44" rx="6"/><text x="215" y="148" text-anchor="middle">Keyword</text><text class="s" x="215" y="163" text-anchor="middle">BM25 on text</text><rect class="b2" x="320" y="80" width="90" height="40" rx="6"/><text class="t" x="365" y="104" text-anchor="middle">RRF fuse</text><rect class="b2" x="440" y="80" width="80" height="40" rx="6"/><text class="t" x="480" y="104" text-anchor="middle">Rerank</text><rect class="b1" x="545" y="80" width="85" height="40" rx="6"/><text class="t" x="587" y="104" text-anchor="middle">Top-k list</text><path class="ln" d="M110 95L150 55M110 105L150 145M280 50L320 90M280 150L320 110M410 100H438M520 100H543" marker-end="url(#ah)"/></svg><div class="cap">Current pipeline: two independent rankings, fused by rank so score scales never need matching.</div></div>
+<p class="mu">Capability summaries are LLM-drafted and business-reviewed. Artifact summaries are LLM-generated.</p></section>
+
+<section><h2>Review feedback, and how we treat it</h2>
+<div class="g"><div class="c"><h3>1. Separate metadata and summary embeddings</h3><p>Good idea. Caveat: cosine scores from different fields are not comparable, so use RRF across fields first, then learn weights from labels. Names embed poorly, so handle identifiers lexically with a glossary.</p></div>
+<div class="c"><h3>2. Rewrite the capability into a structured query</h3><p>Good idea. Generate it in the <b style="font-weight:500">same schema</b> as artifact facets, keep the original query as one variant, and add paraphrases or a hypothetical artifact (HyDE).</p></div></div></section>
+
+<section><h2>Proposed improvements</h2>
+<div class="g">
+<div class="c a"><h3>Grounded facets</h3>Static analysis facts (CALL, COPY, SQL, files, CICS) injected into the summary prompt. Same schema for capability and artifact.</div>
+<div class="c a"><h3>Multi-field retrieval</h3>Facet vectors: purpose, entity/action, rules, metadata. Lexical identifiers. RRF across all.</div>
+<div class="c b"><h3>Structure expansion</h3>Call graph, JCL steps and shared data stores pull in artifacts text cannot see. Hub nodes are limited.</div>
+<div class="c b"><h3>Evidence-based judge</h3>An LLM labels IMPLEMENTS / SUPPORTS / ENTRY with cited evidence, on the top 30–50 only.</div>
+<div class="c"><h3>Calibrated confidence</h3>Combine signals, calibrate on SME labels, bucket into confirmed / likely / possible.</div>
+<div class="c"><h3>Active learning</h3>SMEs review only the uncertain bucket, and their verdicts retrain the calibrator.</div></div>
+<div class="flow" style="margin-top:14px"><span class="n">Capability</span><span class="ar">→</span><span class="n">Structured query</span><span class="ar">→</span><span class="n">Multi-field hybrid</span><span class="ar">→</span><span class="n">Graph expand</span><span class="ar">→</span><span class="n">Judge</span><span class="ar">→</span><span class="n">Calibrated tiers</span></div>
+<div class="fig"><svg viewBox="0 0 660 235" role="img" aria-label="Offline indexing lane and online query lane of the proposed architecture"><text class="s" x="10" y="14">Offline: build once</text><g class="b1"><rect x="10" y="24" width="135" height="44" rx="6"/><rect x="173" y="24" width="135" height="44" rx="6"/><rect x="336" y="24" width="135" height="44" rx="6"/><rect x="499" y="24" width="135" height="44" rx="6"/></g><text class="t" x="77" y="43" text-anchor="middle">Artifacts</text><text class="s" x="77" y="59" text-anchor="middle">code, JCL, copybooks</text><text class="t" x="240" y="43" text-anchor="middle">Static facts</text><text class="s" x="240" y="59" text-anchor="middle">CALL, COPY, SQL</text><text class="t" x="403" y="43" text-anchor="middle">LLM facets</text><text class="s" x="403" y="59" text-anchor="middle">purpose, entities</text><text class="t" x="566" y="43" text-anchor="middle">Indexes</text><text class="s" x="566" y="59" text-anchor="middle">vectors, text, graph</text><path class="ln" d="M145 46H171M308 46H334M471 46H497" marker-end="url(#ah)"/><path class="ln" d="M566 68V92H274V113" marker-end="url(#ah)"/><text class="s" x="10" y="106">Online: per capability</text><g class="b2"><rect x="10" y="118" width="96" height="46" rx="6"/><rect x="118" y="118" width="96" height="46" rx="6"/><rect x="226" y="118" width="96" height="46" rx="6"/><rect x="334" y="118" width="96" height="46" rx="6"/><rect x="442" y="118" width="96" height="46" rx="6"/><rect x="550" y="118" width="96" height="46" rx="6"/></g><g class="t" text-anchor="middle"><text x="58" y="138">Capability</text><text x="166" y="138">Rewrite</text><text x="274" y="138">Hybrid RRF</text><text x="382" y="138">Graph</text><text x="490" y="138">LLM judge</text><text x="598" y="138">Confidence</text></g><g class="s" text-anchor="middle"><text x="58" y="154">reviewed text</text><text x="166" y="154">structured</text><text x="274" y="154">facets + text</text><text x="382" y="154">calls, data</text><text x="490" y="154">cited evidence</text><text x="598" y="154">calibrated</text></g><path class="ln" d="M106 141H116M214 141H224M322 141H332M430 141H440M538 141H548" marker-end="url(#ah)"/><text class="s" x="10" y="196">Loop: SME verdicts on uncertain items retrain the calibrator.</text><path class="ln ds" d="M598 164V205H20V200" marker-end="url(#ah)"/></svg></div></section>
+
+<section><h2>Try it: rank fusion</h2>
+<p class="mu">Three retrievers rank the same artifacts. Change the weights and watch the fused order move.</p>
+<div class="g"><div><label>Semantic weight: <b id="vs" style="font-weight:500">1.0</b><input id="ws" type="range" min="0" max="3" step="0.1" value="1"></label>
+<label>Keyword weight: <b id="vl" style="font-weight:500">1.0</b><input id="wl" type="range" min="0" max="3" step="0.1" value="1"></label>
+<label>Graph weight: <b id="vg" style="font-weight:500">0.0</b><input id="wg" type="range" min="0" max="3" step="0.1" value="0"></label>
+<label>RRF constant k: <b id="vk" style="font-weight:500">60</b><input id="wk" type="range" min="1" max="100" step="1" value="60"></label>
+<p class="mu" style="font-size:14px">Try graph weight 2: <code>DATECHK</code> and <code>CLMVAL02</code> rise although text barely mentions them.</p></div>
+<div class="c" id="out"></div></div></section>
+
+<section><h2>Why structure matters</h2>
+<p class="mu">Text search finds the obvious programs. The call and data graph finds the ones whose summaries never mention the capability. Seed data example, “Claims adjudication”.</p>
+<div class="fig" id="gf"><svg viewBox="0 0 640 290" role="img" aria-label="Call graph: two text hits expand to a batch job and two supporting programs"><path class="ln" d="M260 48V82M230 118L160 157M290 118L360 157M160 193L230 232M360 193L290 232M320 100H470" marker-end="url(#ah)"/><g class="gx"><rect class="b2" x="200" y="12" width="120" height="36" rx="6"/><text x="260" y="34" text-anchor="middle">CLMNITE (JCL)</text><rect class="b2" x="70" y="157" width="120" height="36" rx="6"/><text x="130" y="179" text-anchor="middle">CLMVAL02</text><rect class="b2" x="200" y="232" width="120" height="36" rx="6"/><text x="260" y="254" text-anchor="middle">DATECHK</text></g><rect class="b1" x="200" y="82" width="120" height="36" rx="6"/><text class="t" x="260" y="104" text-anchor="middle">CLMADJ01</text><rect class="b1" x="330" y="157" width="120" height="36" rx="6"/><text class="t" x="390" y="179" text-anchor="middle">CLMPAY03</text><rect class="b0" x="470" y="82" width="130" height="36" rx="18"/><text x="535" y="104" text-anchor="middle">CLAIM_MASTER</text><rect class="b1" x="470" y="212" width="14" height="14"/><text class="s" x="492" y="223">found by text (seeds)</text><rect class="b2" x="470" y="234" width="14" height="14"/><text class="s" x="492" y="245">found by graph expansion</text><rect class="b0" x="470" y="256" width="14" height="14" rx="7"/><text class="s" x="492" y="267">data store</text></svg><div style="padding:6px 4px"><button class="btn" id="tgb">Show graph expansion</button></div></div>
+<div class="g"><div class="c a"><h3>Rule 1: direct neighbours</h3>A direct caller or callee of a strong seed is admitted at hop 1. This brings in the batch job and the validation program.</div><div class="c b"><h3>Rule 2: shared data</h3>Further out, or via a table, an artifact needs two independent links. This keeps unrelated programs out.</div></div></section>
+<section><h2>How long should summaries be?</h2>
+<div class="wrap"><table><tr><th>Item</th><th>Suggested length</th></tr>
+<tr><td>Artifact summary (embedded)</td><td>80–150 words, one purpose</td></tr><tr><td>One-liner (also lexical)</td><td>15–25 words</td></tr>
+<tr><td>Metadata text</td><td>20–60 words</td></tr><tr><td>Large program</td><td>60–120 words per section + 100–150 word rollup</td></tr>
+<tr><td>Copybook / JCL</td><td>30–80 / 40–100 words</td></tr><tr><td>Capability query</td><td>50–120 words; sub-capabilities 20–50 each</td></tr>
+<tr><td>Detail version (judge only)</td><td>250–400 words</td></tr></table></div>
+<p class="mu">These are starting hypotheses. Tune them with an ablation (50 / 100 / 200 / 400 words) on the labeled set, and keep query and document similar in length and schema.</p></section>
+
+<section><h2>Evaluation and rollout</h2>
+<div class="g"><div class="c"><h3>Golden set</h3><ul><li>20–30 capabilities, SME-labeled</li><li>Pool candidates from all methods</li><li>Second SME on 20% (Cohen’s kappa)</li><li>Hold out a third for testing</li></ul></div>
+<div class="c"><h3>Metrics</h3><ul><li>Recall@20/50/100 (primary)</li><li>nDCG@20, precision per bucket</li><li>Calibration error</li><li>SME minutes per capability</li></ul></div>
+<div class="c"><h3>Phases</h3><ol style="padding-left:20px;margin:6px 0"><li>Parser facts, grounded summaries, baseline</li><li>Structured query, multi-field RRF</li><li>Graph expansion, judge</li><li>Calibration, review UI</li></ol></div></div>
+<div class="fig"><svg viewBox="0 0 640 200" role="img" aria-label="Funnel from thousands of artifacts to calibrated review tiers"><g class="b1"><rect x="10" y="10" width="300" height="34" rx="4"/></g><g class="b1" opacity=".85"><rect x="40" y="52" width="240" height="34" rx="4"/></g><g class="b2"><rect x="70" y="94" width="180" height="34" rx="4"/><rect x="100" y="136" width="120" height="34" rx="4"/></g><g text-anchor="middle"><text x="160" y="31">All artifacts (thousands)</text><text x="160" y="73">Hybrid top 100 + graph</text><text x="160" y="115">LLM judge, top 50</text><text x="160" y="157">Calibrated score</text></g><path class="ln" d="M230 153H345" marker-end="url(#ah)"/><rect class="b2" x="360" y="10" width="270" height="36" rx="6"/><text x="375" y="32">Confirmed (p ≥ 0.9): auto accept</text><rect class="b1" x="360" y="54" width="270" height="36" rx="6"/><text x="375" y="76">Likely (0.6–0.9): quick SME skim</text><rect class="b0 ds" x="360" y="98" width="270" height="36" rx="6"/><text x="375" y="120">Possible (0.25–0.6): SME review</text><rect class="b0" x="360" y="142" width="270" height="36" rx="6" opacity=".6"/><text x="375" y="164">Dropped (below 0.25)</text></svg><div class="cap">Illustrative thresholds. Real cut-offs come from the calibration curve and the recall target.</div></div></section>
+
+<section><h2>Alternatives considered</h2>
+<div class="wrap"><table><tr><th>Approach</th><th>Strength</th><th>Weakness</th></tr>
+<tr><td>Graph-first static analysis</td><td>Deterministic, precise</td><td>No business meaning</td></tr>
+<tr><td>Inverse classification</td><td>Tag each artifact once</td><td>Needs a good taxonomy</td></tr>
+<tr><td>Knowledge graph / GraphRAG</td><td>Rich queries</td><td>Heavy build, extraction errors</td></tr>
+<tr><td>Data-centric (CRUD matrix)</td><td>Strong business signal</td><td>Weak for logic-only code</td></tr>
+<tr><td>Dynamic traces</td><td>Highest precision</td><td>Needs environments and scenarios</td></tr>
+<tr><td>Fine-tuned retriever</td><td>Best once labeled</td><td>Needs SME labels</td></tr>
+<tr><td>Agentic investigation</td><td>Handles edge cases</td><td>Slow, costly</td></tr></table></div></section>
+
+<section><h2>Literature references</h2>
+<p class="mu" style="font-size:14px">Compiled from memory of well-known works. Please verify titles, venues and years before citing externally.</p>
+<div class="g"><div class="c"><h3>Feature location and traceability</h3><ul style="font-size:14px">
+<li>Biggerstaff, Mitbander, Webster. The concept assignment problem in program understanding. ICSE 1993.</li>
+<li>Antoniol et al. Recovering traceability links between code and documentation. IEEE TSE 2002.</li>
+<li>Marcus, Maletic. Recovering documentation-to-source-code traceability links using LSI. ICSE 2003.</li>
+<li>Poshyvanyk et al. Feature location using probabilistic ranking of methods based on execution scenarios and IR. IEEE TSE 2007.</li>
+<li>Dit, Revelle, Gethers, Poshyvanyk. Feature location in source code: a taxonomy and survey. JSEP 2013.</li></ul></div>
+<div class="c"><h3>Retrieval and fusion</h3><ul style="font-size:14px">
+<li>Robertson, Zaragoza. The probabilistic relevance framework: BM25 and beyond. FnTIR 2009.</li>
+<li>Cormack, Clarke, Büttcher. Reciprocal rank fusion outperforms Condorcet and individual rank learning methods. SIGIR 2009.</li>
+<li>Karpukhin et al. Dense passage retrieval for open-domain question answering. EMNLP 2020.</li>
+<li>Khattab, Zaharia. ColBERT. SIGIR 2020.</li>
+<li>Nogueira, Cho. Passage re-ranking with BERT. 2019.</li></ul></div>
+<div class="c"><h3>LLM-era techniques</h3><ul style="font-size:14px">
+<li>Lewis et al. Retrieval-augmented generation for knowledge-intensive NLP tasks. NeurIPS 2020.</li>
+<li>Gao et al. Precise zero-shot dense retrieval without relevance labels (HyDE). ACL 2023.</li>
+<li>Edge et al. From local to global: a Graph RAG approach to query-focused summarization. 2024.</li></ul></div>
+<div class="c"><h3>Calibration and migration</h3><ul style="font-size:14px">
+<li>Platt. Probabilistic outputs for support vector machines. 1999.</li>
+<li>Zadrozny, Elkan. Transforming classifier scores into accurate multiclass probability estimates. KDD 2002.</li>
+<li>Guo et al. On calibration of modern neural networks. ICML 2017.</li>
+<li>Fowler. StranglerFigApplication (blog), 2004.</li></ul></div></div></section>
+
+<section><h2>Run the working demo</h2>
+<p>The companion package runs fully local on Docker Desktop: Postgres + pgvector, Ollama (embedding and chat models), and a Streamlit UI with insurance-domain COBOL seed data.</p>
+<pre>unzip cobol-capability-finder.zip &amp;&amp; cd cobol-capability-finder
+docker compose up -d --build
+# first start pulls the models, then open
+http://localhost:8501</pre>
+<div class="fig"><svg viewBox="0 0 640 180" role="img" aria-label="Docker services: browser, Streamlit app, Postgres with pgvector, and Ollama"><rect class="b0" x="10" y="70" width="110" height="40" rx="6"/><text class="t" x="65" y="92" text-anchor="middle">Browser</text><text class="s" x="65" y="130" text-anchor="middle">localhost:8501</text><rect class="b1" x="175" y="65" width="150" height="50" rx="6"/><text class="t" x="250" y="87" text-anchor="middle">app: Streamlit</text><text class="s" x="250" y="103" text-anchor="middle">ingest, search, UI</text><rect class="b2" x="400" y="10" width="230" height="44" rx="6"/><text class="t" x="515" y="30" text-anchor="middle">db: Postgres + pgvector</text><text class="s" x="515" y="45" text-anchor="middle">facets, vectors, edges</text><rect class="b2" x="400" y="126" width="230" height="44" rx="6"/><text class="t" x="515" y="146" text-anchor="middle">ollama: embed + chat</text><text class="s" x="515" y="161" text-anchor="middle">nomic-embed-text, llama3.2</text><rect class="b0 ds" x="175" y="140" width="150" height="30" rx="6"/><text class="s" x="250" y="159" text-anchor="middle">models: pulls once</text><path class="ln" d="M120 90H173M325 78L398 36M325 102L398 138M325 155H398" marker-end="url(#ah)"/></svg></div>
+<div class="g"><div class="c a"><h3>In the UI</h3><ul><li>Ingest seed COBOL and JCL</li><li>Pick a capability, see ranked artifacts</li><li>Compare semantic, keyword, hybrid, and hybrid + graph</li><li>Recall against the seed gold labels</li></ul></div>
+<div class="c b"><h3>Next steps</h3><ul><li>Label 20–30 real capabilities</li><li>Run the ablation</li><li>Add judge and calibration</li></ul></div></div></section>
+</main>
+<nav><button id="pv">← Back</button><span class="mu" id="ct" style="align-self:center;font-size:14px"></span><button id="nx">Next →</button></nav>
+<script>
+const S=[...document.querySelectorAll("section")],D=document.getElementById("dots");let i=0;
+S.forEach((_,j)=>{const b=document.createElement("button");b.setAttribute("aria-label","Slide "+(j+1));b.onclick=()=>go(j);D.appendChild(b)});
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle("on",j===i));[...D.children].forEach((b,j)=>b.classList.toggle("on",j===i));
+document.getElementById("pv").disabled=i===0;document.getElementById("nx").disabled=i===S.length-1;document.getElementById("ct").textContent=(i+1)+" / "+S.length;
+try{history.replaceState(null,"","#s"+(i+1))}catch(e){}window.scrollTo(0,0)}
+document.getElementById("pv").onclick=()=>go(i-1);document.getElementById("nx").onclick=()=>go(i+1);
+addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(i+1);if(e.key==="ArrowLeft")go(i-1)});
+const L={s:["CLMADJ01","CLMPAY03","CLMVAL02","BILGEN01","RPTCLM01"],l:["CLMPAY03","CLMADJ01","RPTCLM01","CLMENT01","CUSTUP01"],g:["CLMVAL02","DATECHK","CLMADJ01","CLMPAY03"]};
+function fuse(){const w={s:+ws.value,l:+wl.value,g:+wg.value},k=+wk.value;vs.textContent=w.s.toFixed(1);vl.textContent=w.l.toFixed(1);vg.textContent=w.g.toFixed(1);vk.textContent=k;
+const sc={};for(const n in L)L[n].forEach((a,r)=>sc[a]=(sc[a]||0)+w[n]/(k+r+1));
+const rows=Object.entries(sc).sort((a,b)=>b[1]-a[1]),m=rows[0][1]||1;
+out.innerHTML=rows.map(([a,v])=>'<div class="row"><span class="lab">'+a+'</span><div class="bar" style="width:'+Math.round(v/m*70)+'%"></div><span class="mu" style="font-size:12px">'+v.toFixed(4)+'</span></div>').join("")}
+["ws","wl","wg","wk"].forEach(id=>document.getElementById(id).addEventListener("input",fuse));fuse();
+document.querySelectorAll(".fig path[marker-end]").forEach(p=>{const parts=(p.getAttribute("d")||"").match(/M[^M]*/g);if(parts&&parts.length>1){parts.forEach(s=>{const q=p.cloneNode();q.setAttribute("d",s);p.parentNode.insertBefore(q,p)});p.remove()}});
+tgb.onclick=()=>{const o=gf.classList.toggle("on");tgb.textContent=o?"Hide graph expansion":"Show graph expansion"};
+const h=parseInt((location.hash||"").replace("#s",""),10);go(h?h-1:0);
+</script></body></html>
